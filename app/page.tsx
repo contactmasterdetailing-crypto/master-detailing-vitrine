@@ -1,0 +1,264 @@
+
+const services = [
+  {
+    number: "01",
+    title: "Nettoyage intérieur",
+    description:
+      "Un habitacle soigneusement nettoyé pour retrouver confort et fraîcheur.",
+    icon: "✦"
+  },
+  {
+    number: "02",
+    title: "Nettoyage extérieur",
+    description:
+      "Un lavage minutieux pour révéler l'éclat de votre carrosserie.",
+    icon: "◈"
+  },
+  {
+    number: "03",
+    title: "Polissage",
+    description:
+      "Correction des défauts visuels et restauration de la brillance.",
+    icon: "✧"
+  },
+  {
+    number: "04",
+    title: "Protection céramique",
+    description:
+      "Une protection durable pour préserver l'apparence de votre véhicule.",
+    icon: "⬡"
+  },
+  {
+    number: "05",
+    title: "Rénovation optiques",
+    description:
+      "Rénovation des phares ternis pour retrouver transparence et esthétique.",
+    icon: "◎"
+  }
+];
+
+export default function Home() {
+  return (
+    <main>
+      <header className="site-header">
+        <a href="#" className="brand" aria-label="Master Detailing accueil">
+          <span className="brand-symbol">
+            <span className="brand-crown">♛</span>
+            M
+          </span>
+          <span className="brand-text">
+            MASTER <b>DETAILING</b>
+            <small>PRÉPARATION ESTHÉTIQUE AUTOMOBILE</small>
+          </span>
+        </a>
+
+        <nav className="desktop-nav">
+          <a href="#prestations">Prestations</a>
+          <a href="#atelier">Notre atelier</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="/reservation" className="header-booking">
+          Réserver <span>↗</span>
+        </a>
+      </header>
+
+      <section className="hero">
+        <div className="hero-background" />
+        <div className="hero-overlay" />
+
+        <div className="hero-content">
+          <p className="eyebrow">
+            <span /> MASTER DETAILING · MONTÉLIMAR
+          </p>
+
+          <h1>
+            L'EXIGENCE
+            <br />
+            DU <span>DÉTAIL.</span>
+          </h1>
+
+          <h2>Pour un véhicule comme neuf.</h2>
+
+          <p className="hero-description">
+            Nettoyage, rénovation et protection automobile.
+            Découvrez une préparation esthétique réalisée avec
+            précision et passion.
+          </p>
+
+          <div className="hero-buttons">
+            <a href="/reservation" className="primary-button">
+              Prendre rendez-vous <span>↗</span>
+            </a>
+
+            <a href="#prestations" className="secondary-button">
+              Découvrir nos prestations ↓
+            </a>
+          </div>
+
+          <div className="hero-location">
+            <span>⌖</span> MONTÉLIMAR ET 50 KM AUTOUR
+          </div>
+        </div>
+
+        <div className="hero-side-label">
+          AUTOMOTIVE DETAILING · DRÔME
+        </div>
+      </section>
+
+      <section className="intro-section container">
+        <div>
+          <p className="eyebrow">LE SOIN DU DÉTAIL</p>
+          <h2>
+            Bien plus qu'un nettoyage.
+            <br />
+            <span>Une véritable exigence.</span>
+          </h2>
+        </div>
+
+        <p>
+          Chaque véhicule mérite une attention particulière.
+          Chez Master Detailing, nous adaptons nos prestations
+          à son état et à vos attentes pour obtenir un résultat
+          soigné et durable.
+        </p>
+      </section>
+
+      <section className="services-section" id="prestations">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">NOTRE SAVOIR-FAIRE</p>
+              <h2>Nos prestations<span>.</span></h2>
+            </div>
+
+            <p>
+              Découvrez nos solutions de préparation esthétique
+              automobile.
+            </p>
+          </div>
+
+          <div className="services-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.number}>
+                <div className={`service-visual visual-${service.number}`}>
+                  <span className="service-number">{service.number}</span>
+                  <span className="service-icon">{service.icon}</span>
+                </div>
+
+                <div className="service-content">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+
+                  <a href="/prestations">
+                    Découvrir <span>↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="detaily-section">
+        <div className="container detaily-layout">
+          <div className="detaily-content">
+            <p className="eyebrow">UN PETIT CONSEIL DE DÉTAILY</p>
+
+            <h2>
+              Le bon geste.
+              <br />
+              <span>Au bon moment.</span>
+            </h2>
+
+            <p>
+              Prendre soin de son véhicule, c'est aussi adopter
+              les bons réflexes. Détaily vous accompagne avec
+              ses conseils et astuces d'entretien automobile.
+            </p>
+
+            <a href="/conseils" className="secondary-button">
+              Découvrir nos conseils ↗
+            </a>
+          </div>
+
+          <div className="detaily-character">
+            <div className="detaily-crown">♛</div>
+            <div className="detaily-body">M</div>
+            <span>DÉTAILY</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="atelier-section container" id="atelier">
+        <div className="atelier-visual">
+          <span>MASTER DETAILING</span>
+        </div>
+
+        <div className="atelier-content">
+          <p className="eyebrow">NOTRE ATELIER</p>
+
+          <h2>
+            À vos côtés
+            <br />
+            <span>à Montélimar.</span>
+          </h2>
+
+          <p>
+            Retrouvez Master Detailing au 9 avenue de la Feuillade,
+            dans les locaux de Universal Pare-Brise.
+          </p>
+
+          <p className="atelier-address">
+            9 avenue de la Feuillade
+            <br />
+            26200 Montélimar
+          </p>
+
+          <a
+            href="https://maps.google.com/?q=9+avenue+de+la+Feuillade+26200+Montelimar"
+            target="_blank"
+            rel="noreferrer"
+            className="secondary-button"
+          >
+            Nous trouver ↗
+          </a>
+        </div>
+      </section>
+
+      <section className="final-section" id="contact">
+        <p className="eyebrow">MASTER DETAILING</p>
+
+        <h2>
+          Votre véhicule mérite
+          <br />
+          <span>le meilleur.</span>
+        </h2>
+
+        <p>
+          Confiez-nous votre véhicule et découvrez
+          l'exigence du détail.
+        </p>
+
+        <a href="/reservation" className="primary-button">
+          Réserver un rendez-vous ↗
+        </a>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-brand">
+          MASTER <b>DETAILING</b>
+          <small>PRÉPARATION ESTHÉTIQUE AUTOMOBILE</small>
+        </div>
+
+        <p>© {new Date().getFullYear()} Master Detailing · Montélimar</p>
+
+        <a href="#prestations">Nos prestations</a>
+      </footer>
+
+      <a href="/reservation" className="mobile-booking">
+        Réserver mon rendez-vous <span>↗</span>
+      </a>
+    </main>
+  );
+}
