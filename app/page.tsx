@@ -1,4 +1,6 @@
 
+import Image from "next/image";
+
 const services = [
   {
     number: "01",
@@ -42,14 +44,14 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a href="#" className="brand" aria-label="Master Detailing accueil">
-          <span className="brand-symbol">
-            <span className="brand-crown">♛</span>
-            M
-          </span>
-          <span className="brand-text">
-            MASTER <b>DETAILING</b>
-            <small>PRÉPARATION ESTHÉTIQUE AUTOMOBILE</small>
-          </span>
+          <Image
+            src="/images/logo-master-detailing.png"
+            alt="Master Detailing - Préparation esthétique automobile"
+            width={500}
+            height={203}
+            priority
+            className="brand-logo"
+          />
         </a>
 
         <nav className="desktop-nav">
@@ -183,9 +185,13 @@ export default function Home() {
           </div>
 
           <div className="detaily-character">
-            <div className="detaily-crown">♛</div>
-            <div className="detaily-body">M</div>
-            <span>DÉTAILY</span>
+            <Image
+              src="/images/detaily.png"
+              alt="Détaily, la mascotte officielle de Master Detailing"
+              width={600}
+              height={600}
+              className="detaily-image"
+            />
           </div>
         </div>
       </section>
@@ -247,8 +253,13 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="footer-brand">
-          MASTER <b>DETAILING</b>
-          <small>PRÉPARATION ESTHÉTIQUE AUTOMOBILE</small>
+          <Image
+            src="/images/logo-master-detailing.png"
+            alt="Master Detailing"
+            width={400}
+            height={162}
+            className="footer-logo"
+          />
         </div>
 
         <p>© {new Date().getFullYear()} Master Detailing · Montélimar</p>
