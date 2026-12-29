@@ -404,9 +404,21 @@ export default function Home() {
         <a href="/tarifs">Nos tarifs</a>
       </footer>
 
-      <a href="/reservation" className="mobile-booking">
-        Réserver mon rendez-vous <span aria-hidden="true">↗</span>
+      <a
+        href="/reservation"
+        className="mobile-booking detaily-booking"
+        aria-label="Réserver mon rendez-vous avec Master Detailing"
+      >
+        <Image
+          src="/images/detaily-reservation.png"
+          alt="Prêt à sublimer votre véhicule ? Détaily vous accompagne. Réserver mon rendez-vous."
+          width={2172}
+          height={724}
+          sizes="100vw"
+          className="detaily-booking-image"
+        />
       </a>
     </main>
   );
 }
+
