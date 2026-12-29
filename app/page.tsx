@@ -210,8 +210,38 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* HERO - COMPOSITION PHOTOGRAPHIQUE */}
+
       <section className="hero">
-        <div className="hero-background" />
+        <div
+          className="hero-photo-composition"
+          aria-label="Photographies de véhicules haut de gamme"
+        >
+          <div
+            className="hero-photo-main"
+            role="img"
+            aria-label="Voiture sportive noire"
+          />
+
+          <div className="hero-photo-side">
+            <div
+              className="hero-photo-detail"
+              role="img"
+              aria-label="Carrosserie automobile brillante"
+            />
+            <div
+              className="hero-photo-interior"
+              role="img"
+              aria-label="Habitacle automobile haut de gamme"
+            />
+            <div
+              className="hero-photo-shine"
+              role="img"
+              aria-label="Finition brillante sur une carrosserie"
+            />
+          </div>
+        </div>
+
         <div className="hero-overlay" />
 
         <div className="hero-content">
@@ -228,9 +258,9 @@ export default function Home() {
           <h2>Pour un véhicule comme neuf.</h2>
 
           <p className="hero-description">
-            Nettoyage, rénovation et protection automobile.
-            Découvrez une préparation esthétique réalisée avec
-            précision et passion.
+            Nettoyage intérieur et extérieur, polissage et protection
+            automobile. Master Detailing réalise votre préparation
+            esthétique automobile à Montélimar et dans un rayon de 50 km.
           </p>
 
           <div className="hero-buttons">
@@ -254,6 +284,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* INTRODUCTION */}
+
       <section className="intro-section container">
         <div>
           <p className="eyebrow">LE SOIN DU DÉTAIL</p>
@@ -272,6 +304,8 @@ export default function Home() {
           soigné et durable.
         </p>
       </section>
+
+      {/* PRESTATIONS */}
 
       <section className="services-section" id="prestations">
         <div className="container">
@@ -322,6 +356,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* DÉTAILY */}
+
       <section className="detaily-section" aria-labelledby="detaily-title">
         <div className="container detaily-layout">
           <div className="detaily-content">
@@ -363,6 +399,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ATELIER */}
+
       <section className="atelier-section container" id="atelier">
         <div className="atelier-visual">
           <span>MASTER DETAILING</span>
@@ -399,6 +437,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CTA FINAL */}
+
       <section className="final-section" id="contact">
         <p className="eyebrow">MASTER DETAILING · MONTÉLIMAR</p>
 
@@ -418,6 +458,8 @@ export default function Home() {
         </a>
       </section>
 
+      {/* FOOTER */}
+
       <footer className="site-footer">
         <div className="footer-brand">
           <Image
@@ -436,11 +478,13 @@ export default function Home() {
       </footer>
 
       {/* BANDEAU DÉTAILY ANIMÉ */}
+
       <div
         className={`detaily-popup ${bannerExpanded ? "is-expanded" : ""}`}
         aria-label="Réservation Master Detailing"
       >
-        {/* VERSION COMPACTE : MASCOTTE SEULE */}
+        {/* MASCOTTE AU REPOS */}
+
         <a
           href="/reservation"
           className="detaily-popup-compact"
@@ -466,11 +510,12 @@ export default function Home() {
           </span>
         </a>
 
-        {/* VERSION DÉROULÉE : BANDEAU COMPLET */}
+        {/* BANDEAU COMPLET DÉPLIÉ */}
+
         <a
           href="/reservation"
           className="detaily-popup-expanded"
-          aria-label="Détaily vous accompagne. Réserver mon rendez-vous."
+          aria-label="Détaily vous accompagne. Réserver votre rendez-vous."
           tabIndex={bannerExpanded ? 0 : -1}
           aria-hidden={!bannerExpanded}
         >
