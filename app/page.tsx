@@ -63,7 +63,7 @@ export default function Home() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeMenu();
+        setMenuOpen(false);
       }
     };
 
@@ -369,17 +369,17 @@ export default function Home() {
       </section>
 
       <section className="final-section" id="contact">
-        <p className="eyebrow">MASTER DETAILING</p>
+        <p className="eyebrow">MASTER DETAILING · MONTÉLIMAR</p>
 
         <h2>
-          Votre véhicule mérite
+          L'exigence du détail.
           <br />
-          <span>le meilleur.</span>
+          <span>Pour un véhicule comme neuf.</span>
         </h2>
 
         <p>
-          Confiez-nous votre véhicule et découvrez
-          l'exigence du détail.
+          Confiez-nous votre véhicule et profitez d'une préparation
+          esthétique réalisée avec soin et précision.
         </p>
 
         <a href="/reservation" className="primary-button">
@@ -410,5 +410,3 @@ export default function Home() {
     </main>
   );
 }
-
-
