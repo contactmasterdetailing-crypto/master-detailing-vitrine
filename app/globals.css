@@ -3135,3 +3135,246 @@ body {
     border-radius: 11px;
   }
 }
+
+/* =========================================
+   MASTER DETAILING - HERO CORRIGÉ
+   Composition photo + responsive mobile
+========================================= */
+
+/* SECTION PRINCIPALE */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 680px;
+}
+
+/* COMPOSITION PHOTOGRAPHIQUE */
+
+.hero-photo-composition {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 10px;
+  padding: 35px 25px 35px 0;
+}
+
+.hero-photo-composition > div {
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+
+.hero-photo-main {
+  grid-row: 1;
+  background-position: center;
+}
+
+.hero-photo-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 0;
+}
+
+.hero-photo-side > div {
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-photo-detail {
+  background-image: url("https://images.unsplash.com/photo-1788178243375-398c862f3d7f?auto=format&fit=crop&w=700&q=80");
+}
+
+.hero-photo-interior {
+  background-image: url("https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=700&q=80");
+}
+
+.hero-photo-shine {
+  background-image: url("https://images.unsplash.com/photo-1752038345226-f2b48c07967d?auto=format&fit=crop&w=700&q=80");
+}
+
+/* VOILE DE LECTURE */
+
+.hero-overlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      #080b10 0%,
+      rgba(8,11,16,.96) 28%,
+      rgba(8,11,16,.70) 53%,
+      rgba(8,11,16,.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #080b10 0%,
+      transparent 35%
+    );
+}
+
+/* CONTENU */
+
+.hero-content {
+  z-index: 2;
+  width: 48%;
+  max-width: 650px;
+  margin-left: 8%;
+  padding: 75px 0;
+}
+
+.hero h1 {
+  max-width: 100%;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: 1;
+  letter-spacing: -3.5px;
+  overflow-wrap: normal;
+}
+
+/* =========================================
+   VERSION MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .hero {
+    min-height: 760px;
+    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* Photos en partie haute */
+
+  .hero-photo-composition {
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    padding: 15px 15px 0;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 8px;
+  }
+
+  .hero-photo-composition > div {
+    border-radius: 10px;
+  }
+
+  .hero-photo-side {
+    gap: 8px;
+  }
+
+  .hero-photo-side > div {
+    border-radius: 8px;
+  }
+
+  /* Dégradé pour faire ressortir le texte */
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        0deg,
+        #080b10 0%,
+        #080b10 43%,
+        rgba(8,11,16,.88) 58%,
+        rgba(8,11,16,.10) 100%
+      );
+  }
+
+  /* Texte recentré et remonté */
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 320px 0 42px;
+  }
+
+  .hero-content > .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .hero h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(35px, 10.2vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -2.2px;
+    margin: 18px 0 13px;
+  }
+
+  .hero-content h2 {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .hero-buttons {
+    width: 100%;
+    margin-top: 22px;
+    gap: 15px;
+  }
+
+  .hero-buttons .primary-button {
+    width: 100%;
+    min-height: 53px;
+    justify-content: center;
+  }
+
+  .hero-location {
+    margin-top: 25px;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+}
+
+/* TRÈS PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 740px;
+  }
+
+  .hero-photo-composition {
+    height: 270px;
+  }
+
+  .hero-content {
+    padding-top: 285px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+    letter-spacing: -2px;
+  }
+}
