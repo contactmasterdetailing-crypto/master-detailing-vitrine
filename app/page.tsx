@@ -53,6 +53,7 @@ const menuLinks = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bannerExpanded, setBannerExpanded] = useState(false);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -73,6 +74,36 @@ export default function Home() {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Animation automatique du bandeau Détaily
+  useEffect(() => {
+    if (menuOpen) {
+      setBannerExpanded(false);
+      return;
+    }
+
+    let openTimer: ReturnType<typeof setTimeout>;
+    let closeTimer: ReturnType<typeof setTimeout>;
+
+    const schedulePopup = () => {
+      openTimer = setTimeout(() => {
+        setBannerExpanded(true);
+
+        closeTimer = setTimeout(() => {
+          setBannerExpanded(false);
+          schedulePopup();
+        }, 6000);
+      }, 20000);
+    };
+
+    schedulePopup();
+
+    return () => {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      setBannerExpanded(false);
     };
   }, [menuOpen]);
 
@@ -404,19 +435,48 @@ export default function Home() {
         <a href="/tarifs">Nos tarifs</a>
       </footer>
 
-      <a
-        href="/reservation"
-        className="detaily-reservation-banner"
-        aria-label="Réserver mon rendez-vous avec Master Detailing"
+      {/* BANDEAU DÉTAILY ANIMÉ */}
+      <div
+        className={`detaily-popup ${bannerExpanded ? "is-expanded" : ""}`}
+        aria-label="Réservation Master Detailing"
       >
-        <Image
-          src="/images/detaily-reservation.png"
-          alt="Détaily vous accompagne pour réserver votre rendez-vous."
-          width={2172}
-          height={724}
-          sizes="(max-width: 700px) 100vw, 1200px"
-        />
-      </a>
+        <a
+          href="/reservation"
+          className="detaily-popup-compact"
+          aria-label="Réserver mon rendez-vous avec Master Detailing"
+          tabIndex={bannerExpanded ? -1 : 0}
+        >
+          <span className="detaily-mini-mark" aria-hidden="true">
+            <span className="detaily-mini-crown">♛</span>
+            <span className="detaily-mini-letter">M</span>
+          </span>
+
+          <span className="detaily-compact-text">
+            <strong>Prêt à sublimer votre véhicule ?</strong>
+            <small>Détaily vous accompagne !</small>
+          </span>
+
+          <span className="detaily-compact-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+
+        <a
+          href="/reservation"
+          className="detaily-popup-expanded"
+          aria-label="Détaily vous accompagne. Réserver mon rendez-vous."
+          tabIndex={bannerExpanded ? 0 : -1}
+          aria-hidden={!bannerExpanded}
+        >
+          <Image
+            src="/images/detaily-reservation.png"
+            alt="Détaily vous accompagne pour réserver votre rendez-vous."
+            width={2172}
+            height={724}
+            sizes="(max-width: 700px) 100vw, 1200px"
+          />
+        </a>
+      </div>
     </main>
   );
 }
