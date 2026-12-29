@@ -3061,3 +3061,19 @@ body {
     bottom: 125px;
   }
 }
+/* =========================================
+   MASTER DETAILING - POSITION BANDEAU DÉTAILY
+========================================= */
+
+@media (max-width: 700px) {
+  .detaily-popup-expanded {
+    bottom: 72px !important;
+  }
+}
+
+@media (min-width: 701px) {
+  .detaily-popup-expanded {
+    bottom: 100px !important;
+  }
+}
+
