@@ -2003,3 +2003,402 @@ a {
     transition: none;
   }
 }
+
+/* =========================================
+   MASTER DETAILING - MOBILE UX OPTIMISATION
+========================================= */
+
+@media (max-width: 700px) {
+
+  /* HEADER */
+
+  .site-header {
+    height: 72px;
+    padding: 0 4%;
+    gap: 8px;
+    background: rgba(8, 11, 16, 0.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(85, 173, 255, 0.14);
+  }
+
+  .brand-logo {
+    width: 140px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-booking {
+    min-height: 41px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+  }
+
+  /* MENU MOBILE */
+
+  .mobile-menu-panel {
+    width: min(88%, 390px);
+    padding: max(25px, env(safe-area-inset-top)) 23px
+      max(25px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-menu-links {
+    margin-top: 25px;
+  }
+
+  .mobile-menu-links a {
+    min-height: 64px;
+    font-size: 16px;
+  }
+
+  .mobile-menu-booking {
+    min-height: 58px;
+    border-radius: 9px;
+  }
+
+  /* HERO : PREMIER ÉCRAN */
+
+  .hero {
+    min-height: min(690px, calc(100svh - 72px));
+    align-items: flex-end;
+  }
+
+  .hero-background {
+    background-position: 58% center;
+    opacity: 0.56;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        0deg,
+        #080b10 0%,
+        rgba(8, 11, 16, 0.94) 27%,
+        rgba(8, 11, 16, 0.56) 65%,
+        rgba(8, 11, 16, 0.18) 100%
+      );
+  }
+
+  .hero-content {
+    width: 90%;
+    padding: 65px 0 42px;
+  }
+
+  .hero-content > .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 12.5vw, 63px);
+    letter-spacing: -2.8px;
+    line-height: 1.02;
+    margin: 20px 0 14px;
+  }
+
+  .hero-content h2 {
+    font-size: 16px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .hero-description {
+    max-width: 390px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .hero-buttons {
+    gap: 16px;
+    margin-top: 23px;
+  }
+
+  .hero-buttons .primary-button {
+    width: 100%;
+    min-height: 53px;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  .hero-buttons .secondary-button {
+    min-height: 35px;
+    font-size: 11px;
+  }
+
+  .hero-location {
+    margin-top: 26px;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  /* INTRODUCTION */
+
+  .intro-section {
+    padding-top: 57px;
+    padding-bottom: 57px;
+    gap: 18px;
+  }
+
+  .intro-section h2 {
+    font-size: clamp(29px, 8.5vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+  }
+
+  .intro-section > p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  /* PRESTATIONS */
+
+  .services-section {
+    padding: 58px 0 65px;
+  }
+
+  .section-heading {
+    margin-bottom: 27px;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .section-heading > p {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .service-card {
+    border-radius: 9px;
+  }
+
+  .service-visual {
+    height: 135px;
+  }
+
+  .service-icon {
+    font-size: 43px;
+  }
+
+  .service-content {
+    padding: 14px 12px 16px;
+  }
+
+  .service-content h3 {
+    font-size: 12px;
+    line-height: 1.45;
+    min-height: 35px;
+  }
+
+  .service-content p {
+    min-height: 88px;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .service-content a {
+    min-height: 35px;
+    font-size: 11px;
+  }
+
+  .home-navigation-buttons {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .home-navigation-buttons a {
+    min-height: 46px;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+  }
+
+  /* DÉTAILY */
+
+  .detaily-section {
+    padding: 55px 0 30px;
+  }
+
+  .detaily-layout {
+    gap: 5px;
+  }
+
+  .detaily-content h2 {
+    font-size: 35px;
+    line-height: 1.15;
+  }
+
+  .detaily-content > p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 17px 0;
+  }
+
+  .detaily-content .secondary-button {
+    min-height: 42px;
+  }
+
+  .detaily-character {
+    min-height: 0;
+    margin-top: 20px;
+  }
+
+  .detaily-image {
+    width: min(100%, 315px);
+    max-height: 305px;
+    object-fit: contain;
+  }
+
+  .detaily-signature {
+    margin-top: 13px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  /* ATELIER */
+
+  .atelier-section {
+    padding-top: 58px;
+    padding-bottom: 58px;
+    gap: 25px;
+  }
+
+  .atelier-visual {
+    min-height: 225px;
+    border-radius: 8px;
+  }
+
+  .atelier-content h2 {
+    font-size: 35px;
+  }
+
+  .atelier-content > p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .atelier-content .secondary-button {
+    min-height: 44px;
+  }
+
+  /* CTA FINAL */
+
+  .final-section {
+    padding: 65px 6% 75px;
+  }
+
+  .final-section h2 {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.15;
+  }
+
+  .final-section > p:not(.eyebrow) {
+    max-width: 350px;
+    margin: 0 auto 25px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .final-section .primary-button {
+    max-width: 360px;
+    min-height: 52px;
+    border-radius: 7px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 27px 5% 100px;
+    gap: 15px;
+  }
+
+  .site-footer > a {
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  /* RÉSERVATION FIXE */
+
+  .mobile-booking {
+    min-height: calc(60px + env(safe-area-inset-bottom));
+    padding: 0 18px env(safe-area-inset-bottom);
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ESPACE POUR LES ANCRES */
+
+  #prestations,
+  #atelier,
+  #contact {
+    scroll-margin-top: 82px;
+  }
+}
+
+/* TRÈS PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .services-grid {
+    gap: 9px;
+  }
+
+  .service-content {
+    padding: 12px 10px;
+  }
+
+  .service-content h3 {
+    font-size: 11px;
+  }
+
+  .service-content p {
+    font-size: 9px;
+    min-height: 92px;
+  }
+
+  .brand-logo {
+    width: 120px;
+  }
+
+  .header-booking {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+}
+
+/* FOCUS CLAVIER */
+
+.mobile-menu-toggle:focus-visible,
+.mobile-menu-close:focus-visible,
+.mobile-menu-links a:focus-visible,
+.mobile-menu-booking:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 4px;
+}
