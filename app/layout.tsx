@@ -2,6 +2,27 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const businessData = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Master Detailing",
+  description:
+    "Préparation esthétique automobile, nettoyage intérieur et extérieur, polissage, protection céramique et rénovation d'optiques.",
+  url: "https://www.master-detailing.fr",
+  image: "https://www.master-detailing.fr/images/logo-master-detailing.png",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "9 avenue de la Feuillade",
+    postalCode: "26200",
+    addressLocality: "Montélimar",
+    addressCountry: "FR",
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Montélimar et environs",
+  },
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.master-detailing.fr"),
 
@@ -12,17 +33,10 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Master Detailing à Montélimar : nettoyage intérieur et extérieur, polissage carrosserie, protection céramique, rénovation de phares et préparation esthétique automobile. Atelier situé au 9 avenue de la Feuillade. Intervention dans un rayon de 50 km.",
+    "Master Detailing à Montélimar : nettoyage intérieur et extérieur, polissage carrosserie, protection céramique et rénovation de phares. Atelier au 9 avenue de la Feuillade. Intervention dans un rayon de 50 km.",
 
   applicationName: "Master Detailing",
-
-  authors: [
-    {
-      name: "Master Detailing",
-      url: "https://www.master-detailing.fr",
-    },
-  ],
-
+  authors: [{ name: "Master Detailing" }],
   creator: "Master Detailing",
   publisher: "Master Detailing",
 
@@ -32,13 +46,9 @@ export const metadata: Metadata = {
     "nettoyage voiture Montélimar",
     "nettoyage automobile Drôme",
     "préparation esthétique automobile",
-    "nettoyage intérieur voiture",
-    "nettoyage extérieur voiture",
     "polissage carrosserie",
     "protection céramique automobile",
-    "rénovation optiques",
     "rénovation phares",
-    "detailing Drôme",
   ],
 
   alternates: {
@@ -48,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Master Detailing | L'exigence du détail",
     description:
-      "Nettoyage, rénovation et protection automobile à Montélimar. Découvrez les prestations Master Detailing et réservez votre rendez-vous en ligne.",
+      "Nettoyage, rénovation et protection automobile à Montélimar. Découvrez nos prestations et réservez votre rendez-vous.",
     url: "https://www.master-detailing.fr",
     siteName: "Master Detailing",
     locale: "fr_FR",
@@ -66,12 +76,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-
-  formatDetection: {
-    telephone: true,
-    email: false,
-    address: false,
-  },
 };
 
 export const viewport: Viewport = {
@@ -88,7 +92,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessData),
+          }}
+        />
+      </body>
     </html>
   );
 }
