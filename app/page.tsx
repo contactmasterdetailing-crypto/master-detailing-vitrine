@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 const services = [
@@ -7,45 +10,65 @@ const services = [
     title: "Nettoyage intérieur",
     description:
       "Un habitacle soigneusement nettoyé pour retrouver confort et fraîcheur.",
-    icon: "✦"
+    icon: "✦",
   },
   {
     number: "02",
     title: "Nettoyage extérieur",
     description:
       "Un lavage minutieux pour révéler l'éclat de votre carrosserie.",
-    icon: "◈"
+    icon: "◈",
   },
   {
     number: "03",
     title: "Polissage",
     description:
       "Correction des défauts visuels et restauration de la brillance.",
-    icon: "✧"
+    icon: "✧",
   },
   {
     number: "04",
     title: "Protection céramique",
     description:
       "Une protection durable pour préserver l'apparence de votre véhicule.",
-    icon: "⬡"
+    icon: "⬡",
   },
   {
     number: "05",
     title: "Rénovation optiques",
     description:
       "Rénovation des phares ternis pour retrouver transparence et esthétique.",
-    icon: "◎"
-  }
+    icon: "◎",
+  },
+];
+
+const menuLinks = [
+  { label: "Accueil", href: "/" },
+  { label: "Prestations", href: "/prestations" },
+  { label: "Tarifs", href: "/tarifs" },
+  { label: "Notre atelier", href: "/#atelier" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Nos conseils", href: "/conseils" },
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   return (
     <main>
       {/* HEADER */}
 
       <header className="site-header">
-        <a href="#" className="brand" aria-label="Master Detailing accueil">
+        <a
+          href="/"
+          className="brand"
+          aria-label="Master Detailing accueil"
+          onClick={closeMenu}
+        >
           <Image
             src="/images/logo-master-detailing.png"
             alt="Master Detailing - Préparation esthétique automobile"
@@ -57,15 +80,97 @@ export default function Home() {
         </a>
 
         <nav className="desktop-nav" aria-label="Navigation principale">
-          <a href="#prestations">Prestations</a>
-          <a href="#atelier">Notre atelier</a>
-          <a href="#contact">Contact</a>
+          <a href="/prestations">Prestations</a>
+          <a href="/tarifs">Tarifs</a>
+          <a href="/#atelier">Notre atelier</a>
+          <a href="/#contact">Contact</a>
         </nav>
 
-        <a href="/reservation" className="header-booking">
-          Réserver <span>↗</span>
-        </a>
+        <div className="header-actions">
+          <a href="/reservation" className="header-booking">
+            Réserver <span>↗</span>
+          </a>
+
+          <button
+            type="button"
+            className={`mobile-menu-toggle ${
+              menuOpen ? "is-open" : ""
+            }`}
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </header>
+
+      {/* MENU MOBILE */}
+
+      <div
+        className={`mobile-menu-backdrop ${
+          menuOpen ? "is-visible" : ""
+        }`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
+
+      <nav
+        id="mobile-navigation"
+        className={`mobile-menu-panel ${
+          menuOpen ? "is-open" : ""
+        }`}
+        aria-label="Navigation mobile"
+        aria-hidden={!menuOpen}
+      >
+        <div className="mobile-menu-heading">
+          <span className="eyebrow">NAVIGATION</span>
+
+          <button
+            type="button"
+            className="mobile-menu-close"
+            onClick={closeMenu}
+            aria-label="Fermer le menu"
+          >
+            ×
+          </button>
+        </div>
+
+        <div className="mobile-menu-links">
+          {menuLinks.map((link, index) => (
+            <a
+              href={link.href}
+              key={link.href}
+              onClick={closeMenu}
+              tabIndex={menuOpen ? 0 : -1}
+            >
+              <span className="mobile-menu-number">
+                0{index + 1}
+              </span>
+
+              <span>{link.label}</span>
+
+              <span className="mobile-menu-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="mobile-menu-footer">
+          <p>MASTER DETAILING · MONTÉLIMAR</p>
+
+          <a
+            href="/reservation"
+            className="mobile-menu-booking"
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            <span>Réserver mon rendez-vous</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </nav>
 
       {/* HERO */}
 
@@ -170,6 +275,15 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <div className="home-navigation-buttons">
+            <a href="/prestations" className="secondary-button">
+              Toutes nos prestations ↗
+            </a>
+            <a href="/tarifs" className="secondary-button">
+              Consulter nos tarifs ↗
+            </a>
+          </div>
         </div>
       </section>
 
@@ -209,7 +323,9 @@ export default function Home() {
               sizes="(max-width: 700px) 285px, (max-width: 950px) 350px, 390px"
             />
 
-            <span className="detaily-signature">DÉTAILY · MASTER DETAILING</span>
+            <span className="detaily-signature">
+              DÉTAILY · MASTER DETAILING
+            </span>
           </div>
         </div>
       </section>
@@ -288,7 +404,8 @@ export default function Home() {
 
         <p>© {new Date().getFullYear()} Master Detailing · Montélimar</p>
 
-        <a href="#prestations">Nos prestations</a>
+        <a href="/prestations">Nos prestations</a>
+        <a href="/tarifs">Nos tarifs</a>
       </footer>
 
       {/* RÉSERVATION MOBILE */}
@@ -299,3 +416,4 @@ export default function Home() {
     </main>
   );
 }
+
