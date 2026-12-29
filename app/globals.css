@@ -1429,3 +1429,276 @@ a {
     width: 155px;
   }
 }
+
+/* =========================================
+   MASTER DETAILING - PAGE TARIFS
+========================================= */
+
+.tarifs-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  padding: 90px 0 75px;
+  background:
+    linear-gradient(90deg, rgba(5, 9, 15, 0.96), rgba(5, 9, 15, 0.68)),
+    url("/images/hero-detailing.jpg") center/cover no-repeat;
+  border-bottom: 1px solid var(--border);
+}
+
+.tarifs-hero h1 {
+  max-width: 850px;
+  margin: 15px 0;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.tarifs-hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.tarifs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.tarifs-intro {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 65px 24px 35px;
+  text-align: center;
+}
+
+.tarifs-intro h2,
+.tarifs-section-heading h2 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: 1.15;
+  font-weight: 850;
+}
+
+.tarifs-intro p,
+.tarifs-section-heading p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.tarifs-section {
+  padding: 65px 0;
+}
+
+.tarifs-dark-section {
+  background: #0d131c;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.tarifs-section-heading {
+  max-width: 750px;
+  margin-bottom: 35px;
+}
+
+.tarifs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tarif-card {
+  position: relative;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarif-featured {
+  border-color: var(--blue);
+  box-shadow: 0 0 30px rgba(22, 136, 255, 0.10);
+}
+
+.tarif-label {
+  color: var(--blue-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.tarif-card h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.tarif-description {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.tarif-price {
+  margin: 5px 0;
+  color: var(--white);
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.tarif-price span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tarif-card ul {
+  padding-left: 19px;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.tarif-price-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tarif-price-list div,
+.tarif-simple-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tarif-price-list span,
+.tarif-simple-row span {
+  color: var(--muted);
+}
+
+.tarif-price-list strong,
+.tarif-simple-row strong {
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.tarif-simple-card {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.tarif-simple-card h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.tarif-note {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: rgba(22, 136, 255, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tarifs-cta {
+  padding: 65px 0;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(22, 136, 255, 0.16), transparent 55%),
+    var(--background);
+}
+
+.tarifs-cta h2 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.tarifs-cta p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.tarifs-detaily {
+  margin-top: 35px;
+}
+
+/* TABLETTE */
+@media (max-width: 900px) {
+  .tarifs-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarif-featured {
+    grid-column: auto;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .tarifs-hero {
+    min-height: 330px;
+    padding: 65px 0 50px;
+  }
+
+  .tarifs-hero h1 {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .tarifs-hero p {
+    font-size: 15px;
+  }
+
+  .tarifs-hero-actions {
+    flex-direction: column;
+  }
+
+  .tarifs-hero-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tarifs-intro {
+    padding: 45px 20px 20px;
+  }
+
+  .tarifs-section {
+    padding: 45px 0;
+  }
+
+  .tarifs-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .tarif-card,
+  .tarif-simple-card {
+    padding: 23px;
+  }
+
+  .tarif-price {
+    font-size: 34px;
+  }
+
+  .tarifs-cta {
+    padding: 50px 20px;
+  }
+}
