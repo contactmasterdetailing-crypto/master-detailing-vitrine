@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const services = [
@@ -58,10 +58,26 @@ export default function Home() {
     setMenuOpen(false);
   }
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   return (
     <main>
-      {/* HEADER */}
-
       <header className="site-header">
         <a
           href="/"
@@ -88,18 +104,16 @@ export default function Home() {
 
         <div className="header-actions">
           <a href="/reservation" className="header-booking">
-            Réserver <span>↗</span>
+            Réserver <span aria-hidden="true">↗</span>
           </a>
 
           <button
             type="button"
-            className={`mobile-menu-toggle ${
-              menuOpen ? "is-open" : ""
-            }`}
+            className={`mobile-menu-toggle ${menuOpen ? "is-open" : ""}`}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <span />
             <span />
@@ -108,23 +122,21 @@ export default function Home() {
         </div>
       </header>
 
-      {/* MENU MOBILE */}
-
-      <div
-        className={`mobile-menu-backdrop ${
-          menuOpen ? "is-visible" : ""
-        }`}
+      <button
+        type="button"
+        className={`mobile-menu-backdrop ${menuOpen ? "is-visible" : ""}`}
         onClick={closeMenu}
-        aria-hidden="true"
+        aria-label="Fermer le menu"
+        tabIndex={menuOpen ? 0 : -1}
+        aria-hidden={!menuOpen}
       />
 
       <nav
         id="mobile-navigation"
-        className={`mobile-menu-panel ${
-          menuOpen ? "is-open" : ""
-        }`}
+        className={`mobile-menu-panel ${menuOpen ? "is-open" : ""}`}
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div className="mobile-menu-heading">
           <span className="eyebrow">NAVIGATION</span>
@@ -141,19 +153,14 @@ export default function Home() {
 
         <div className="mobile-menu-links">
           {menuLinks.map((link, index) => (
-            <a
-              href={link.href}
-              key={link.href}
-              onClick={closeMenu}
-              tabIndex={menuOpen ? 0 : -1}
-            >
+            <a href={link.href} key={link.href} onClick={closeMenu}>
               <span className="mobile-menu-number">
-                0{index + 1}
+                {String(index + 1).padStart(2, "0")}
               </span>
-
               <span>{link.label}</span>
-
-              <span className="mobile-menu-arrow">↗</span>
+              <span className="mobile-menu-arrow" aria-hidden="true">
+                ↗
+              </span>
             </a>
           ))}
         </div>
@@ -164,15 +171,13 @@ export default function Home() {
           <a
             href="/reservation"
             className="mobile-menu-booking"
-            tabIndex={menuOpen ? 0 : -1}
+            onClick={closeMenu}
           >
             <span>Réserver mon rendez-vous</span>
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </nav>
-
-      {/* HERO */}
 
       <section className="hero">
         <div className="hero-background" />
@@ -199,7 +204,7 @@ export default function Home() {
 
           <div className="hero-buttons">
             <a href="/reservation" className="primary-button">
-              Prendre rendez-vous <span>↗</span>
+              Prendre rendez-vous <span aria-hidden="true">↗</span>
             </a>
 
             <a href="#prestations" className="secondary-button">
@@ -208,7 +213,8 @@ export default function Home() {
           </div>
 
           <div className="hero-location">
-            <span>⌖</span> MONTÉLIMAR ET 50 KM AUTOUR
+            <span aria-hidden="true">⌖</span>
+            MONTÉLIMAR ET 50 KM AUTOUR
           </div>
         </div>
 
@@ -216,8 +222,6 @@ export default function Home() {
           AUTOMOTIVE DETAILING · DRÔME
         </div>
       </section>
-
-      {/* INTRODUCTION */}
 
       <section className="intro-section container">
         <div>
@@ -237,8 +241,6 @@ export default function Home() {
           soigné et durable.
         </p>
       </section>
-
-      {/* PRESTATIONS */}
 
       <section className="services-section" id="prestations">
         <div className="container">
@@ -261,7 +263,9 @@ export default function Home() {
               <article className="service-card" key={service.number}>
                 <div className={`service-visual visual-${service.number}`}>
                   <span className="service-number">{service.number}</span>
-                  <span className="service-icon">{service.icon}</span>
+                  <span className="service-icon" aria-hidden="true">
+                    {service.icon}
+                  </span>
                 </div>
 
                 <div className="service-content">
@@ -269,7 +273,7 @@ export default function Home() {
                   <p>{service.description}</p>
 
                   <a href="/prestations">
-                    Découvrir <span>↗</span>
+                    Découvrir <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -286,8 +290,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* DÉTAILY */}
 
       <section className="detaily-section" aria-labelledby="detaily-title">
         <div className="container detaily-layout">
@@ -307,7 +309,7 @@ export default function Home() {
             </p>
 
             <a href="/conseils" className="secondary-button">
-              Découvrir nos conseils <span>↗</span>
+              Découvrir nos conseils <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -329,8 +331,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ATELIER */}
 
       <section className="atelier-section container" id="atelier">
         <div className="atelier-visual">
@@ -368,8 +368,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA FINAL */}
-
       <section className="final-section" id="contact">
         <p className="eyebrow">MASTER DETAILING</p>
 
@@ -389,8 +387,6 @@ export default function Home() {
         </a>
       </section>
 
-      {/* FOOTER */}
-
       <footer className="site-footer">
         <div className="footer-brand">
           <Image
@@ -408,12 +404,11 @@ export default function Home() {
         <a href="/tarifs">Nos tarifs</a>
       </footer>
 
-      {/* RÉSERVATION MOBILE */}
-
       <a href="/reservation" className="mobile-booking">
-        Réserver mon rendez-vous <span>↗</span>
+        Réserver mon rendez-vous <span aria-hidden="true">↗</span>
       </a>
     </main>
   );
 }
+
 
