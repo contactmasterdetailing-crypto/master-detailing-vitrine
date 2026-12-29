@@ -2402,3 +2402,10 @@ a {
   outline: 2px solid var(--blue-light);
   outline-offset: 4px;
 }
+
+@media (max-width: 700px) {
+  .services-grid > .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
