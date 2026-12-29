@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Tarifs | Master Detailing Montélimar",
   description:
-    "Découvrez les tarifs des prestations Master Detailing à Montélimar : nettoyage intérieur, polissage, rénovation optiques, climatisation et plus encore.",
+    "Découvrez les tarifs Master Detailing : nettoyage intérieur, polissage, rénovation optiques, recharge climatisation et déstickage à Montélimar.",
 };
 
 const bookingUrl =
@@ -15,13 +15,9 @@ const bookingUrl =
 const interiorFormulas = [
   {
     name: "Master Essential",
+    price: "99 €",
     description:
-      "L'essentiel pour retrouver un habitacle propre et soigné, sans pressing des sièges.",
-    prices: [
-      ["Citadine", "99 €"],
-      ["Berline", "110 €"],
-      ["SUV / Van", "125 €"],
-    ],
+      "L'essentiel pour un intérieur propre et soigné, sans pressing des sièges.",
     features: [
       "Aspiration complète de l'habitacle",
       "Nettoyage des tapis",
@@ -32,14 +28,10 @@ const interiorFormulas = [
   },
   {
     name: "Master Plus",
+    price: "119 €",
+    featured: true,
     description:
       "Un nettoyage intérieur approfondi avec pressing des sièges et moquettes.",
-    featured: true,
-    prices: [
-      ["Citadine", "119 €"],
-      ["Berline", "140 €"],
-      ["SUV / Van", "160 €"],
-    ],
     features: [
       "Aspiration complète de l'habitacle",
       "Pressing des sièges",
@@ -51,13 +43,9 @@ const interiorFormulas = [
   },
   {
     name: "Master Ultimate",
+    price: "139 €",
     description:
-      "Une remise au propre complète, intérieur et extérieur, avec une finition haut de gamme.",
-    prices: [
-      ["Citadine", "139 €"],
-      ["Berline", "159 €"],
-      ["SUV / Van", "180 €"],
-    ],
+      "Une remise au propre complète, intérieur et extérieur, haut de gamme.",
     features: [
       "Nettoyage intérieur complet",
       "Pressing des sièges et moquettes",
@@ -73,13 +61,9 @@ const interiorFormulas = [
 const polishingFormulas = [
   {
     name: "Master Shine",
+    price: "190 €",
     description:
       "Correction légère en un passage pour raviver la brillance et corriger les défauts légers.",
-    prices: [
-      ["Citadine", "190 €"],
-      ["Berline", "220 €"],
-      ["SUV / Van", "250 €"],
-    ],
     features: [
       "Préparation extérieure complète",
       "Polissage en 1 passe",
@@ -89,14 +73,10 @@ const polishingFormulas = [
   },
   {
     name: "Master Glow",
+    price: "290 €",
+    featured: true,
     description:
       "Correction intermédiaire en deux passes pour corriger les rayures et les swirls.",
-    featured: true,
-    prices: [
-      ["Citadine", "290 €"],
-      ["Berline", "330 €"],
-      ["SUV / Van", "380 €"],
-    ],
     features: [
       "Préparation extérieure complète",
       "Polissage en 2 passes",
@@ -107,13 +87,9 @@ const polishingFormulas = [
   },
   {
     name: "Master Lumina",
+    price: "450 €",
     description:
       "Correction avancée en trois étapes pour une finition brillante et un effet miroir profond.",
-    prices: [
-      ["Citadine", "450 €"],
-      ["Berline", "515 €"],
-      ["SUV / Van", "590 €"],
-    ],
     features: [
       "Préparation extérieure complète",
       "Polissage en 3 étapes",
@@ -123,30 +99,13 @@ const polishingFormulas = [
   },
 ];
 
-function PriceList({
-  prices,
-}: {
-  prices: string[][];
-}) {
-  return (
-    <div className="tarif-price-list">
-      {prices.map(([vehicle, price]) => (
-        <div key={vehicle}>
-          <span>{vehicle}</span>
-          <strong>{price}</strong>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function FormulaCard({
   formula,
 }: {
   formula: {
     name: string;
+    price: string;
     description: string;
-    prices: string[][];
     features: string[];
     featured?: boolean;
   };
@@ -164,20 +123,19 @@ function FormulaCard({
       )}
 
       <h3>{formula.name}</h3>
+
       <p className="tarif-description">
         {formula.description}
       </p>
 
       <div className="tarif-price">
-        {formula.prices[0][1]}
+        {formula.price}
         <span> À partir de</span>
       </div>
 
-      <PriceList prices={formula.prices} />
-
       <p className="tarif-note">
-        Tarif indicatif selon le type de véhicule.
-        Le prix varie selon son gabarit et son état.
+        Tarif de base pour une citadine. Les prix varient
+        selon le type et le gabarit du véhicule.
       </p>
 
       <ul>
@@ -234,16 +192,19 @@ export default function TarifsPage() {
       <section className="tarifs-hero">
         <div className="container">
           <span className="eyebrow">Nos formules</span>
+
           <h1>
             Le bon niveau de soin.
             <br />
             Au juste tarif.
           </h1>
+
           <p>
             Découvrez nos différentes formules de préparation
             esthétique automobile. Les tarifs sont indiqués
-            selon la prestation et le type de véhicule.
+            à partir du prix citadine.
           </p>
+
           <div className="tarifs-hero-actions">
             <Link
               href={bookingUrl}
@@ -252,7 +213,11 @@ export default function TarifsPage() {
             >
               Réserver mon rendez-vous
             </Link>
-            <Link href="/prestations" className="secondary-button">
+
+            <Link
+              href="/prestations"
+              className="secondary-button"
+            >
               Découvrir nos prestations
             </Link>
           </div>
@@ -261,11 +226,13 @@ export default function TarifsPage() {
 
       <section className="tarifs-intro">
         <span className="eyebrow">Nos prestations</span>
+
         <h2>Des formules adaptées à votre véhicule.</h2>
+
         <p>
-          Chaque véhicule est différent. Nos tarifs de base
-          sont établis selon sa catégorie, son gabarit et
-          l'état dans lequel il se trouve.
+          Nos tarifs affichés correspondent au tarif de base
+          pour une citadine. Ils peuvent varier selon le type,
+          le gabarit et l'état du véhicule.
         </p>
       </section>
 
@@ -275,7 +242,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               01 · Entretien de l'habitacle
             </span>
+
             <h2>Nettoyage intérieur.</h2>
+
             <p>
               Retrouvez un habitacle propre, confortable et
               agréable au quotidien.
@@ -295,21 +264,29 @@ export default function TarifsPage() {
             <span className="tarif-label">
               Nettoyage express
             </span>
+
             <h3>Master Chrono</h3>
+
             <p className="tarif-description">
               Un entretien intérieur express pour retrouver
               rapidement un habitacle propre.
             </p>
+
             <div className="tarif-price">
               75 € <span>Tarif unique</span>
             </div>
-            <p>
-              Aspiration complète, dépoussiérage des plastiques,
-              nettoyage des vitres et finitions soignées.
-            </p>
+
+            <ul>
+              <li>Aspiration complète de l'habitacle</li>
+              <li>Dépoussiérage des plastiques</li>
+              <li>Nettoyage des vitres</li>
+              <li>Résultat propre et soigné</li>
+            </ul>
+
             <p className="tarif-note">
               Tous types de véhicules · Durée maximale : 1 h 30.
             </p>
+
             <Link href={bookingUrl} target="_blank">
               Réserver Master Chrono ↗
             </Link>
@@ -323,7 +300,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               02 · Correction esthétique
             </span>
+
             <h2>Polissage carrosserie.</h2>
+
             <p>
               Travail de correction et de brillance pour révéler
               l'apparence de votre peinture.
@@ -347,7 +326,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               03 · Rénovation et protection
             </span>
+
             <h2>Rénovation optiques.</h2>
+
             <p>
               Retrouvez des phares plus transparents grâce
               à une intervention adaptée et une protection anti-UV.
@@ -360,6 +341,7 @@ export default function TarifsPage() {
                 <h3>Protection 1 an</h3>
                 <p>Rénovation et protection anti-UV.</p>
               </div>
+
               <strong>50 € / paire</strong>
             </div>
 
@@ -370,6 +352,7 @@ export default function TarifsPage() {
                   Rénovation avec protection céramique anti-UV.
                 </p>
               </div>
+
               <strong>75 € / paire</strong>
             </div>
           </div>
@@ -382,7 +365,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               04 · Traitement complémentaire
             </span>
+
             <h2>XPulse Water.</h2>
+
             <p>
               Un traitement déperlant pour améliorer
               l'évacuation de l'eau sur vos vitrages.
@@ -394,10 +379,12 @@ export default function TarifsPage() {
               <span>Pare-brise</span>
               <strong>25 €</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>Pare-brise + lunette arrière</span>
               <strong>35 €</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>Vitrage intégral</span>
               <strong>45 €</strong>
@@ -412,7 +399,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               05 · Climatisation
             </span>
+
             <h2>Recharge climatisation.</h2>
+
             <p>
               Retrouvez le confort et la fraîcheur dans
               votre véhicule.
@@ -424,6 +413,7 @@ export default function TarifsPage() {
               <span>R134a · Ancien gaz</span>
               <strong>70 €</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>R1234yf · Nouveau gaz</span>
               <strong>100 €</strong>
@@ -438,7 +428,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               06 · Déstickage
             </span>
+
             <h2>Retrait d'adhésifs.</h2>
+
             <p>
               Retirez vos adhésifs et éléments publicitaires
               avec une intervention adaptée à votre carrosserie.
@@ -450,10 +442,12 @@ export default function TarifsPage() {
               <span>Déstickage simple d'un élément</span>
               <strong>50 €</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>Déstickage avec polissage</span>
               <strong>100 €</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>Déstickage complet du véhicule</span>
               <strong>Sur devis</strong>
@@ -468,7 +462,9 @@ export default function TarifsPage() {
             <span className="eyebrow">
               07 · Suppléments
             </span>
+
             <h2>Les options.</h2>
+
             <p>
               Des compléments peuvent être nécessaires selon
               l'état du véhicule.
@@ -480,6 +476,7 @@ export default function TarifsPage() {
               <span>Présence de poils d'animaux</span>
               <strong>+10 € / 15 min</strong>
             </div>
+
             <div className="tarif-simple-row">
               <span>Véhicule très sale</span>
               <strong>+10 € / 15 min</strong>
@@ -493,7 +490,9 @@ export default function TarifsPage() {
           <span className="eyebrow">
             Master Detailing · Montélimar
           </span>
+
           <h2>Votre véhicule mérite le meilleur.</h2>
+
           <p>
             Choisissez votre prestation et réservez directement
             votre rendez-vous en ligne.
@@ -528,18 +527,22 @@ export default function TarifsPage() {
             height={65}
             className="footer-logo"
           />
+
           <p>
             Préparation esthétique automobile · Montélimar
             et ses alentours jusqu'à 50 km.
           </p>
+
           <p>
             9 avenue de la Feuillade, 26200 Montélimar
           </p>
+
           <div className="footer-links">
             <Link href="/">Accueil</Link>
             <Link href="/prestations">Prestations</Link>
             <Link href="/tarifs">Tarifs</Link>
           </div>
+
           <p className="footer-copy">
             © {new Date().getFullYear()} Master Detailing.
             Tous droits réservés.
@@ -555,4 +558,3 @@ export default function TarifsPage() {
     </main>
   );
 }
-
