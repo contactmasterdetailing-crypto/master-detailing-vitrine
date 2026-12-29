@@ -2484,3 +2484,53 @@ body {
     z-index: 1100;
   }
 }
+
+/* =========================================
+   MASTER DETAILING - CORRECTION BANDEAU DÉTAILY
+========================================= */
+
+/* Le bandeau doit rester compact */
+.detaily-reservation-banner {
+  z-index: 1050;
+  overflow: hidden;
+}
+
+.detaily-reservation-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Réserver l'espace nécessaire pour ne pas masquer le contenu */
+@media (max-width: 700px) {
+  body {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
+  .detaily-reservation-banner {
+    bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .detaily-reservation-banner img {
+    max-height: 110px;
+  }
+}
+
+/* Ordinateurs */
+@media (min-width: 701px) {
+  body {
+    padding-bottom: 145px;
+  }
+
+  .detaily-reservation-banner {
+    bottom: 10px;
+  }
+
+  .detaily-reservation-banner img {
+    max-height: 125px;
+  }
+}
