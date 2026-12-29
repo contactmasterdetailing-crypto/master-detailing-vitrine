@@ -3016,3 +3016,48 @@ body {
   pointer-events: auto;
   transform: translateY(0) scale(1);
 }
+
+/* DÉTAILY - TAILLE PLUS VISIBLE */
+
+@media (max-width: 700px) {
+  .detaily-popup {
+    left: 8px;
+    bottom: calc(5px + env(safe-area-inset-bottom));
+  }
+
+  .detaily-popup-compact {
+    width: 130px;
+    height: 115px;
+  }
+
+  .detaily-popup-mascot {
+    width: 125px;
+    height: 110px;
+    min-width: 125px;
+    max-width: 125px;
+    flex-basis: 125px;
+  }
+
+  .detaily-popup-expanded {
+    bottom: 112px;
+  }
+}
+
+@media (min-width: 701px) {
+  .detaily-popup-compact {
+    width: 145px;
+    height: 130px;
+  }
+
+  .detaily-popup-mascot {
+    width: 140px;
+    height: 125px;
+    min-width: 140px;
+    max-width: 140px;
+    flex-basis: 140px;
+  }
+
+  .detaily-popup-expanded {
+    bottom: 125px;
+  }
+}
