@@ -42,6 +42,8 @@ const services = [
 export default function Home() {
   return (
     <main>
+      {/* HEADER */}
+
       <header className="site-header">
         <a href="#" className="brand" aria-label="Master Detailing accueil">
           <Image
@@ -54,7 +56,7 @@ export default function Home() {
           />
         </a>
 
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Navigation principale">
           <a href="#prestations">Prestations</a>
           <a href="#atelier">Notre atelier</a>
           <a href="#contact">Contact</a>
@@ -64,6 +66,8 @@ export default function Home() {
           Réserver <span>↗</span>
         </a>
       </header>
+
+      {/* HERO */}
 
       <section className="hero">
         <div className="hero-background" />
@@ -108,9 +112,12 @@ export default function Home() {
         </div>
       </section>
 
+      {/* INTRODUCTION */}
+
       <section className="intro-section container">
         <div>
           <p className="eyebrow">LE SOIN DU DÉTAIL</p>
+
           <h2>
             Bien plus qu'un nettoyage.
             <br />
@@ -126,12 +133,16 @@ export default function Home() {
         </p>
       </section>
 
+      {/* PRESTATIONS */}
+
       <section className="services-section" id="prestations">
         <div className="container">
           <div className="section-heading">
             <div>
               <p className="eyebrow">NOTRE SAVOIR-FAIRE</p>
-              <h2>Nos prestations<span>.</span></h2>
+              <h2>
+                Nos prestations<span>.</span>
+              </h2>
             </div>
 
             <p>
@@ -162,12 +173,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="detaily-section">
+      {/* DÉTAILY */}
+
+      <section className="detaily-section" aria-labelledby="detaily-title">
         <div className="container detaily-layout">
           <div className="detaily-content">
             <p className="eyebrow">UN PETIT CONSEIL DE DÉTAILY</p>
 
-            <h2>
+            <h2 id="detaily-title">
               Le bon geste.
               <br />
               <span>Au bon moment.</span>
@@ -180,21 +193,28 @@ export default function Home() {
             </p>
 
             <a href="/conseils" className="secondary-button">
-              Découvrir nos conseils ↗
+              Découvrir nos conseils <span>↗</span>
             </a>
           </div>
 
           <div className="detaily-character">
+            <div className="detaily-glow" aria-hidden="true" />
+
             <Image
               src="/images/detaily.png"
               alt="Détaily, la mascotte officielle de Master Detailing"
               width={600}
               height={600}
               className="detaily-image"
+              sizes="(max-width: 700px) 285px, (max-width: 950px) 350px, 390px"
             />
+
+            <span className="detaily-signature">DÉTAILY · MASTER DETAILING</span>
           </div>
         </div>
       </section>
+
+      {/* ATELIER */}
 
       <section className="atelier-section container" id="atelier">
         <div className="atelier-visual">
@@ -232,6 +252,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CTA FINAL */}
+
       <section className="final-section" id="contact">
         <p className="eyebrow">MASTER DETAILING</p>
 
@@ -251,6 +273,8 @@ export default function Home() {
         </a>
       </section>
 
+      {/* FOOTER */}
+
       <footer className="site-footer">
         <div className="footer-brand">
           <Image
@@ -266,6 +290,8 @@ export default function Home() {
 
         <a href="#prestations">Nos prestations</a>
       </footer>
+
+      {/* RÉSERVATION MOBILE */}
 
       <a href="/reservation" className="mobile-booking">
         Réserver mon rendez-vous <span>↗</span>
