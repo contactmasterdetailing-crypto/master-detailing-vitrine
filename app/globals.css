@@ -2743,3 +2743,108 @@ body {
     transition: none !important;
   }
 }
+
+/* =========================================
+   CORRECTION FINALE - DÉTAILY POPUP MOBILE
+========================================= */
+
+/* Conteneur compact */
+.detaily-popup {
+  width: min(94%, 520px);
+  max-width: 520px;
+}
+
+/* Bandeau compact */
+.detaily-popup-compact {
+  width: 100%;
+  min-width: 0;
+  min-height: 70px;
+  padding: 5px 12px 5px 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* PETITE MASCOTTE : dimensions maîtrisées */
+.detaily-popup-mascot {
+  display: block;
+  width: 88px;
+  height: 60px;
+  min-width: 88px;
+  max-width: 88px;
+  flex: 0 0 88px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Texte : espace disponible */
+.detaily-compact-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.detaily-compact-text strong {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.detaily-compact-text small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+/* Flèche */
+.detaily-compact-arrow {
+  flex: 0 0 20px;
+  font-size: 19px;
+  text-align: center;
+}
+
+/* Petit écran */
+@media (max-width: 380px) {
+  .detaily-popup {
+    width: calc(100% - 20px);
+  }
+
+  .detaily-popup-compact {
+    min-height: 64px;
+    gap: 5px;
+    padding-right: 8px;
+  }
+
+  .detaily-popup-mascot {
+    width: 76px;
+    height: 54px;
+    min-width: 76px;
+    max-width: 76px;
+    flex-basis: 76px;
+  }
+
+  .detaily-compact-text strong {
+    font-size: 10px;
+  }
+
+  .detaily-compact-text small {
+    font-size: 9px;
+  }
+}
+
+/* Le grand bandeau conserve son affichage */
+.detaily-popup-expanded img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
