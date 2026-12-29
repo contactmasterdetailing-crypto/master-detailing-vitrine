@@ -3378,3 +3378,47 @@ body {
     letter-spacing: -2px;
   }
 }
+/* =========================================
+   DÉTAILY — POSITION BAS DROITE
+========================================= */
+
+.detaily-popup {
+  left: auto !important;
+  right: 12px !important;
+  bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  align-items: flex-end !important;
+}
+
+.detaily-popup-expanded {
+  left: auto !important;
+  right: 0 !important;
+  transform-origin: right bottom !important;
+}
+
+@media (max-width: 700px) {
+  .detaily-popup {
+    right: 8px !important;
+    left: auto !important;
+    width: auto !important;
+  }
+
+  .detaily-popup-compact {
+    width: 100px !important;
+    height: 90px !important;
+  }
+
+  .detaily-popup-mascot {
+    width: 95px !important;
+    height: 85px !important;
+    min-width: 95px !important;
+    max-width: 95px !important;
+    flex-basis: 95px !important;
+  }
+
+  .detaily-popup-expanded {
+    right: 0 !important;
+    left: auto !important;
+    width: min(94vw, 520px) !important;
+    bottom: 88px !important;
+  }
+}
