@@ -440,16 +440,21 @@ export default function Home() {
         className={`detaily-popup ${bannerExpanded ? "is-expanded" : ""}`}
         aria-label="Réservation Master Detailing"
       >
+        {/* VERSION COMPACTE : MASCOTTE SEULE */}
         <a
           href="/reservation"
           className="detaily-popup-compact"
           aria-label="Réserver mon rendez-vous avec Master Detailing"
           tabIndex={bannerExpanded ? -1 : 0}
         >
-          <span className="detaily-mini-mark" aria-hidden="true">
-            <span className="detaily-mini-crown">♛</span>
-            <span className="detaily-mini-letter">M</span>
-          </span>
+          <Image
+            src="/images/detaily-popup.png"
+            alt="Détaily, la mascotte de Master Detailing"
+            width={1536}
+            height={768}
+            className="detaily-popup-mascot"
+            sizes="105px"
+          />
 
           <span className="detaily-compact-text">
             <strong>Prêt à sublimer votre véhicule ?</strong>
@@ -461,6 +466,7 @@ export default function Home() {
           </span>
         </a>
 
+        {/* VERSION DÉROULÉE : BANDEAU COMPLET */}
         <a
           href="/reservation"
           className="detaily-popup-expanded"
