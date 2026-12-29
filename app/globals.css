@@ -3077,3 +3077,61 @@ body {
   }
 }
 
+/* =========================================
+   HERO — COMPOSITION PHOTO MASTER DETAILING
+========================================= */
+
+.hero-photo-composition {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: repeat(2, minmax(130px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto 0;
+  position: relative;
+}
+
+.hero-photo-composition > div {
+  min-height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.hero-photo-main {
+  grid-row: 1 / 3;
+  background-image: url("https://images.unsplash.com/photo-1763562187049-a13c21f7dd68?auto=format&fit=crop&w=1800&q=85");
+}
+
+.hero-photo-detail {
+  background-image: url("https://images.unsplash.com/photo-1788178243375-398c862f3d7f?auto=format&fit=crop&w=700&q=80");
+}
+
+.hero-photo-interior {
+  background-image: url("https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=700&q=80");
+}
+
+.hero-photo-shine {
+  background-image: url("https://images.unsplash.com/photo-1752038345226-f2b48c07967d?auto=format&fit=crop&w=700&q=80");
+}
+
+/* Version mobile */
+
+@media (max-width: 700px) {
+  .hero-photo-composition {
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: repeat(2, 115px);
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .hero-photo-composition > div {
+    min-height: 0;
+    border-radius: 11px;
+  }
+}
