@@ -3422,3 +3422,150 @@ body {
     bottom: 88px !important;
   }
 }
+
+/* =========================================
+   MASTER DETAILING - INTRODUCTION ACCUEIL
+   Optimisation graphique et responsive
+========================================= */
+
+.intro-section {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  padding-top: 105px;
+  padding-bottom: 105px;
+}
+
+.intro-main {
+  min-width: 0;
+}
+
+.intro-main h2 {
+  margin: 18px 0 25px;
+  font: 800 clamp(34px, 4.5vw, 51px)/1.16 var(--font-heading);
+  letter-spacing: -2px;
+}
+
+.intro-main h2 span {
+  color: var(--blue-light);
+}
+
+.intro-description {
+  max-width: 570px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.intro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 27px;
+  padding-bottom: 7px;
+  color: var(--blue-light);
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(85, 173, 255, 0.4);
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.intro-link:hover {
+  color: white;
+  border-color: white;
+}
+
+.intro-values {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.intro-value {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 16px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-value-number {
+  color: var(--blue-light);
+  font: 800 13px var(--font-heading);
+  letter-spacing: 1px;
+  padding-top: 3px;
+}
+
+.intro-value h3 {
+  margin-bottom: 8px;
+  color: var(--white);
+  font: 700 14px/1.4 var(--font-heading);
+}
+
+.intro-value p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* TABLETTE */
+
+@media (max-width: 950px) {
+  .intro-section {
+    gap: 35px;
+  }
+
+  .intro-main h2 {
+    font-size: clamp(32px, 4.5vw, 43px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .intro-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .intro-main h2 {
+    font-size: clamp(30px, 8.5vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 17px 0 20px;
+  }
+
+  .intro-description {
+    font-size: 13px;
+    line-height: 1.85;
+    margin-top: 13px;
+  }
+
+  .intro-link {
+    margin-top: 22px;
+    font-size: 12px;
+  }
+
+  .intro-values {
+    margin-top: 5px;
+  }
+
+  .intro-value {
+    grid-template-columns: 35px 1fr;
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  .intro-value h3 {
+    font-size: 13px;
+  }
+
+  .intro-value p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+}
