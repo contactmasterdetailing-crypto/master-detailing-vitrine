@@ -197,7 +197,7 @@ export default function Home() {
         </div>
 
         <div className="mobile-menu-footer">
-          <p>MASTER DETAILING · MONTÉLIMAR</p>
+          <p>MASTER DETAILING</p>
 
           <a
             href="/reservation"
@@ -258,9 +258,9 @@ export default function Home() {
           <h2>Pour un véhicule comme neuf.</h2>
 
           <p className="hero-description">
-            Nettoyage intérieur et extérieur, polissage et protection
-            automobile. Master Detailing réalise votre préparation
-            esthétique automobile à Montélimar et dans un rayon de 50 km.
+            Nettoyage intérieur et extérieur, polissage de carrosserie
+            et protection automobile. Master Detailing met son savoir-faire
+            au service de la préparation esthétique automobile à Montélimar.
           </p>
 
           <div className="hero-buttons">
@@ -272,11 +272,6 @@ export default function Home() {
               Découvrir nos prestations ↓
             </a>
           </div>
-
-          <div className="hero-location">
-            <span aria-hidden="true">⌖</span>
-            MONTÉLIMAR ET 50 KM AUTOUR
-          </div>
         </div>
 
         <div className="hero-side-label">
@@ -286,23 +281,71 @@ export default function Home() {
 
       {/* INTRODUCTION */}
 
-      <section className="intro-section container">
-        <div>
+      <section
+        className="intro-section container"
+        aria-labelledby="intro-title"
+      >
+        <div className="intro-main">
           <p className="eyebrow">LE SOIN DU DÉTAIL</p>
 
-          <h2>
+          <h2 id="intro-title">
             Bien plus qu'un nettoyage.
             <br />
             <span>Une véritable exigence.</span>
           </h2>
+
+          <p className="intro-description">
+            Chaque véhicule mérite une attention particulière.
+            Chez Master Detailing, nous mettons notre savoir-faire
+            au service de la préparation esthétique automobile
+            pour révéler et préserver l'apparence de votre véhicule.
+          </p>
+
+          <p className="intro-description">
+            Nettoyage intérieur et extérieur, polissage de carrosserie
+            et protection : chaque prestation est réalisée avec
+            précision, méthode et exigence, jusque dans les moindres détails.
+          </p>
+
+          <a href="/prestations" className="intro-link">
+            Découvrir notre savoir-faire <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <p>
-          Chaque véhicule mérite une attention particulière.
-          Chez Master Detailing, nous adaptons nos prestations
-          à son état et à vos attentes pour obtenir un résultat
-          soigné et durable.
-        </p>
+        <div className="intro-values">
+          <div className="intro-value">
+            <span className="intro-value-number">01</span>
+            <div>
+              <h3>Une approche personnalisée</h3>
+              <p>
+                Des prestations adaptées au véhicule, à son état
+                et au résultat recherché.
+              </p>
+            </div>
+          </div>
+
+          <div className="intro-value">
+            <span className="intro-value-number">02</span>
+            <div>
+              <h3>Le souci des finitions</h3>
+              <p>
+                Une attention portée aux détails pour un rendu
+                propre, harmonieux et soigné.
+              </p>
+            </div>
+          </div>
+
+          <div className="intro-value">
+            <span className="intro-value-number">03</span>
+            <div>
+              <h3>Le soin de votre véhicule</h3>
+              <p>
+                Des solutions de nettoyage et de protection
+                pensées pour préserver son apparence.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* PRESTATIONS */}
