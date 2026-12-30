@@ -3743,3 +3743,36 @@ body {
     padding: 11px 9px 12px;
   }
 }
+
+/* =========================================
+   MASTER DETAILING — FINITIONS ACCUEIL MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  /* Réduire la séparation Hero / Introduction */
+
+  .hero-content {
+    padding-bottom: 20px;
+  }
+
+  .intro-section {
+    padding-top: 35px;
+  }
+
+  /* Centrer la cinquième prestation */
+
+  .services-grid > .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 6px);
+    justify-self: center;
+  }
+}
+
+/* Très petits écrans */
+
+@media (max-width: 380px) {
+  .services-grid > .service-card:last-child:nth-child(odd) {
+    width: calc(50% - 5px);
+  }
+}
