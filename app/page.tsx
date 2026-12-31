@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -9,36 +8,49 @@ const services = [
     number: "01",
     title: "Nettoyage intérieur",
     description:
-      "Redonnez fraîcheur et propreté à votre habitacle. Nous prenons soin des sièges, moquettes, tapis et plastiques pour un intérieur propre et soigné jusque dans les moindres détails.",
+      "Redonnez fraîcheur et propreté à votre habitacle. Nous prenons soin des sièges, moquettes, tapis et plastiques pour un intérieur propre et soigné.",
     icon: "✦",
+    price: "Formules à partir de 99 €",
   },
   {
     number: "02",
     title: "Nettoyage extérieur",
     description:
-      "Retrouvez une carrosserie propre et éclatante. Notre lavage extérieur minutieux élimine les salissures et soigne chaque finition de votre véhicule.",
+      "Retrouvez une carrosserie propre et éclatante. Notre lavage extérieur minutieux élimine les salissures et soigne chaque finition.",
     icon: "◈",
+    price: "Découvrir nos formules",
   },
   {
     number: "03",
     title: "Polissage",
     description:
-      "Ravivez la brillance de votre carrosserie. Le polissage automobile permet d'atténuer les micro-rayures et les défauts visuels pour une finition plus soignée.",
+      "Ravivez la brillance de votre carrosserie. Le polissage permet d'atténuer les micro-rayures et les défauts visuels.",
     icon: "✧",
+    price: "À partir de 190 €",
   },
   {
     number: "04",
     title: "Protection céramique",
     description:
-      "Préservez l'éclat de votre carrosserie grâce à un traitement céramique. Une protection durable qui facilite l'entretien et sublime la finition de votre véhicule.",
+      "Préservez l'éclat de votre carrosserie grâce à un traitement céramique qui facilite l'entretien et sublime la finition.",
     icon: "⬡",
+    price: "À partir de 290 €",
   },
   {
     number: "05",
     title: "Rénovation optiques",
     description:
-      "Redonnez transparence et clarté à vos phares ternis ou jaunis. Une rénovation esthétique pour retrouver des optiques plus nets et soignés.",
+      "Redonnez transparence et clarté à vos phares ternis ou jaunis grâce à une rénovation soignée.",
     icon: "◎",
+    price: "À partir de 50 € la paire",
+  },
+  {
+    number: "06",
+    title: "Recharge climatisation",
+    description:
+      "Retrouvez le confort thermique de votre véhicule grâce à une recharge de climatisation adaptée à son gaz.",
+    icon: "❄",
+    price: "R134a : 70 € · R1234yf : 100 €",
   },
 ];
 
@@ -63,9 +75,7 @@ export default function Home() {
     if (!menuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -171,7 +181,6 @@ export default function Home() {
       >
         <div className="mobile-menu-heading">
           <span className="eyebrow">NAVIGATION</span>
-
           <button
             type="button"
             className="mobile-menu-close"
@@ -198,7 +207,6 @@ export default function Home() {
 
         <div className="mobile-menu-footer">
           <p>MASTER DETAILING</p>
-
           <a
             href="/reservation"
             className="mobile-menu-booking"
@@ -210,7 +218,7 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* HERO - COMPOSITION PHOTOGRAPHIQUE */}
+      {/* HERO */}
 
       <section className="hero">
         <div
@@ -222,7 +230,6 @@ export default function Home() {
             role="img"
             aria-label="Voiture sportive noire"
           />
-
           <div className="hero-photo-side">
             <div
               className="hero-photo-detail"
@@ -267,7 +274,6 @@ export default function Home() {
             <a href="/reservation" className="primary-button">
               Prendre rendez-vous <span aria-hidden="true">↗</span>
             </a>
-
             <a href="#prestations" className="secondary-button">
               Découvrir nos prestations ↓
             </a>
@@ -298,7 +304,7 @@ export default function Home() {
             Chaque véhicule mérite une attention particulière.
             Chez Master Detailing, nous mettons notre savoir-faire
             au service de la préparation esthétique automobile
-            pour révéler et préserver l'apparence de votre véhicule.
+            pour révéler et préserver son apparence.
           </p>
 
           <p className="intro-description">
@@ -361,8 +367,7 @@ export default function Home() {
             </div>
 
             <p>
-              Découvrez nos solutions de préparation esthétique
-              automobile.
+              Découvrez nos solutions de préparation esthétique automobile.
             </p>
           </div>
 
@@ -392,8 +397,14 @@ export default function Home() {
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
 
-                  <a href="/prestations">
-                    Découvrir <span aria-hidden="true">↗</span>
+                  <p className="service-price">{service.price}</p>
+
+                  <a
+                    href="/prestations"
+                    className="service-more-button"
+                    aria-label={`En savoir plus sur ${service.title}`}
+                  >
+                    En savoir plus <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -484,7 +495,6 @@ export default function Home() {
         </div>
 
         <p>© {new Date().getFullYear()} Master Detailing · Montélimar</p>
-
         <a href="/prestations">Nos prestations</a>
         <a href="/tarifs">Nos tarifs</a>
       </footer>
