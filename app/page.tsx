@@ -58,6 +58,26 @@ const menuLinks = [
   { label: "Nos conseils", href: "/conseils" },
 ];
 
+function CalendarIcon() {
+  return (
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+      <path d="m9 15 2 2 4-4" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bannerExpanded, setBannerExpanded] = useState(false);
@@ -140,7 +160,8 @@ export default function Home() {
 
         <div className="header-actions">
           <a href="/reservation" className="header-booking">
-            Réserver <span aria-hidden="true">↗</span>
+            <CalendarIcon />
+            Réserver
           </a>
 
           <button
@@ -251,6 +272,11 @@ export default function Home() {
             <span /> MASTER DETAILING · MONTÉLIMAR
           </p>
 
+          <p className="hero-location">
+            <span aria-hidden="true">⌖</span>
+            9 avenue de la Feuillade · 26200 Montélimar
+          </p>
+
           <h1>
             L'EXIGENCE
             <br />
@@ -260,14 +286,18 @@ export default function Home() {
           <h2>Pour un véhicule comme neuf.</h2>
 
           <p className="hero-description">
-            Nettoyage intérieur et extérieur, polissage de carrosserie
-            et protection automobile. Master Detailing met son savoir-faire
-            au service de la préparation esthétique automobile à Montélimar.
+            Master Detailing, spécialiste de la préparation esthétique
+            automobile à Montélimar, vous propose le nettoyage intérieur
+            et extérieur, le polissage de carrosserie, la protection
+            céramique, la rénovation des optiques et la recharge
+            de climatisation. Des prestations réalisées avec soin
+            pour sublimer et préserver votre véhicule.
           </p>
 
           <div className="hero-buttons">
             <a href="/reservation" className="primary-button">
-              Prendre rendez-vous <span aria-hidden="true">↗</span>
+              <CalendarIcon />
+              Prendre rendez-vous
             </a>
             <a href="#prestations" className="secondary-button">
               Découvrir nos prestations ↓
@@ -499,7 +529,8 @@ export default function Home() {
         </p>
 
         <a href="/reservation" className="primary-button">
-          Réserver un rendez-vous ↗
+          <CalendarIcon />
+          Réserver un rendez-vous
         </a>
       </section>
 
