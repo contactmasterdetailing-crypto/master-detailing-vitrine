@@ -9,35 +9,35 @@ const services = [
     number: "01",
     title: "Nettoyage intérieur",
     description:
-      "Un habitacle soigneusement nettoyé pour retrouver confort et fraîcheur.",
+      "Nettoyage intérieur automobile : aspiration approfondie, entretien des plastiques, sièges, moquettes et tapis pour retrouver un habitacle propre et soigné.",
     icon: "✦",
   },
   {
     number: "02",
     title: "Nettoyage extérieur",
     description:
-      "Un lavage minutieux pour révéler l'éclat de votre carrosserie.",
+      "Lavage extérieur minutieux de votre véhicule pour éliminer les salissures et révéler l'éclat de la carrosserie.",
     icon: "◈",
   },
   {
     number: "03",
     title: "Polissage",
     description:
-      "Correction des défauts visuels et restauration de la brillance.",
+      "Polissage automobile et correction des défauts visuels pour raviver la brillance de votre carrosserie.",
     icon: "✧",
   },
   {
     number: "04",
     title: "Protection céramique",
     description:
-      "Une protection durable pour préserver l'apparence de votre véhicule.",
+      "Traitement céramique automobile pour protéger la carrosserie et préserver durablement son aspect.",
     icon: "⬡",
   },
   {
     number: "05",
     title: "Rénovation optiques",
     description:
-      "Rénovation des phares ternis pour retrouver transparence et esthétique.",
+      "Rénovation des phares ternis et jaunis pour retrouver transparence et esthétique.",
     icon: "◎",
   },
 ];
@@ -50,6 +50,59 @@ const menuLinks = [
   { label: "Contact", href: "/#contact" },
   { label: "Nos conseils", href: "/conseils" },
 ];
+
+function InteriorComparison() {
+  const [position, setPosition] = useState(50);
+
+  return (
+    <div
+      className="interior-comparison"
+      style={
+        { "--comparison-position": `${position}%` } as React.CSSProperties
+      }
+    >
+      <Image
+        src="/images/interieur-apres.jpg"
+        alt="Résultat après nettoyage intérieur automobile par Master Detailing"
+        fill
+        sizes="(max-width: 700px) 90vw, 600px"
+        className="comparison-image"
+      />
+
+      <div className="comparison-before">
+        <Image
+          src="/images/interieur-avant.jpg"
+          alt="Habitacle automobile avant nettoyage intérieur"
+          fill
+          sizes="(max-width: 700px) 90vw, 600px"
+          className="comparison-image"
+        />
+      </div>
+
+      <span className="comparison-label comparison-label-before">
+        AVANT
+      </span>
+
+      <span className="comparison-label comparison-label-after">
+        APRÈS
+      </span>
+
+      <div className="comparison-handle" aria-hidden="true">
+        <span>↔</span>
+      </div>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value={position}
+        onChange={(event) => setPosition(Number(event.target.value))}
+        className="comparison-range"
+        aria-label="Faire glisser pour comparer l'intérieur avant et après nettoyage"
+      />
+    </div>
+  );
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -369,12 +422,16 @@ export default function Home() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                <div className={`service-visual visual-${service.number}`}>
-                  <span className="service-number">{service.number}</span>
-                  <span className="service-icon" aria-hidden="true">
-                    {service.icon}
-                  </span>
-                </div>
+                {service.number === "01" ? (
+                  <InteriorComparison />
+                ) : (
+                  <div className={`service-visual visual-${service.number}`}>
+                    <span className="service-number">{service.number}</span>
+                    <span className="service-icon" aria-hidden="true">
+                      {service.icon}
+                    </span>
+                  </div>
+                )}
 
                 <div className="service-content">
                   <h3>{service.title}</h3>
@@ -520,14 +577,12 @@ export default function Home() {
         <a href="/tarifs">Nos tarifs</a>
       </footer>
 
-      {/* BANDEAU DÉTAILY ANIMÉ */}
+      {/* BANDEAU DÉTAILY ANIMÉ - CONSERVÉ INCHANGÉ */}
 
       <div
         className={`detaily-popup ${bannerExpanded ? "is-expanded" : ""}`}
         aria-label="Réservation Master Detailing"
       >
-        {/* MASCOTTE AU REPOS */}
-
         <a
           href="/reservation"
           className="detaily-popup-compact"
@@ -552,8 +607,6 @@ export default function Home() {
             ↗
           </span>
         </a>
-
-        {/* BANDEAU COMPLET DÉPLIÉ */}
 
         <a
           href="/reservation"
