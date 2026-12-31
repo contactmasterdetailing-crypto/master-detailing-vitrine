@@ -53,6 +53,7 @@ const menuLinks = [
   { label: "Accueil", href: "/" },
   { label: "Prestations", href: "/prestations" },
   { label: "Tarifs", href: "/tarifs" },
+  { label: "Nos réalisations", href: "/realisations" },
   { label: "Notre atelier", href: "/#atelier" },
   { label: "Contact", href: "/#contact" },
   { label: "Nos conseils", href: "/conseils" },
@@ -173,6 +174,7 @@ export default function Home() {
         <nav className="desktop-nav" aria-label="Navigation principale">
           <a href="/prestations">Prestations</a>
           <a href="/tarifs">Tarifs</a>
+          <a href="/realisations">Réalisations</a>
           <a href="/#atelier">Notre atelier</a>
           <a href="/#contact">Contact</a>
         </nav>
@@ -483,6 +485,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NOS RÉALISATIONS */}
+
+      <section className="realisations-home-section">
+        <div className="container realisations-home-content">
+          <div>
+            <p className="eyebrow">LA QUALITÉ EN IMAGES</p>
+            <h2>
+              Nos dernières
+              <br />
+              <span>réalisations.</span>
+            </h2>
+            <p>
+              Découvrez notre travail à travers des interventions réalisées
+              à l'atelier, avec des comparatifs Avant / Après pour apprécier
+              chaque transformation.
+            </p>
+          </div>
+
+          <a href="/realisations" className="primary-button">
+            Découvrir nos réalisations
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
       {/* ATELIER */}
 
       <section className="atelier-section container" id="atelier">
@@ -569,6 +596,7 @@ export default function Home() {
         <p>© {new Date().getFullYear()} Master Detailing · Montélimar</p>
         <a href="/prestations">Nos prestations</a>
         <a href="/tarifs">Nos tarifs</a>
+        <a href="/realisations">Nos réalisations</a>
       </footer>
 
       {/* BANDEAU DÉTAILY ANIMÉ - CONSERVÉ INCHANGÉ */}
