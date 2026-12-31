@@ -369,7 +369,7 @@ export default function Home() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                {["01", "02", "03"].includes(service.number) ? (
+                {["01", "02", "03", "04", "05"].includes(service.number) ? (
                   <div
                     className={`service-visual service-photo visual-${service.number}`}
                   >
@@ -379,19 +379,28 @@ export default function Home() {
                           ? "/images/nettoyage-interieur.jpg"
                           : service.number === "02"
                             ? "/images/nettoyage-exterieur.jpg"
-                            : "/images/polissage.jpg"
+                            : service.number === "03"
+                              ? "/images/polissage.jpg"
+                              : service.number === "04"
+                                ? "/images/traitement-ceramique.jpg"
+                                : "/images/renovation-optiques.jpg"
                       }
                       alt={
                         service.number === "01"
-                          ? "Habitacle d'un véhicule pris en charge par Master Detailing"
+                          ? "Nettoyage intérieur automobile par Master Detailing"
                           : service.number === "02"
-                            ? "Carrosserie d'un véhicule après nettoyage extérieur"
-                            : "Polissage de carrosserie réalisé par Master Detailing"
+                            ? "Nettoyage extérieur automobile par Master Detailing"
+                            : service.number === "03"
+                              ? "Polissage de carrosserie par Master Detailing"
+                              : service.number === "04"
+                                ? "Traitement céramique de carrosserie"
+                                : "Rénovation d'un optique automobile"
                       }
                       fill
                       sizes="(max-width: 700px) 90vw, 600px"
                       className="service-photo-image"
                     />
+                    <span className="service-number">{service.number}</span>
                   </div>
                 ) : (
                   <div className={`service-visual visual-${service.number}`}>
