@@ -3880,3 +3880,17 @@ body {
     font-size: 10px;
   }
 }
+/* PHOTO NETTOYAGE INTÉRIEUR - FORMAT CARTE */
+
+.service-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.45 / 1;
+}
+
+.service-photo-image {
+  object-fit: cover !important;
+  object-position: center 52%;
+  width: 100%;
+  height: 100%;
+}
