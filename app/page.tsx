@@ -369,7 +369,7 @@ export default function Home() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                {service.number === "01" || service.number === "02" ? (
+                {["01", "02", "03"].includes(service.number) ? (
                   <div
                     className={`service-visual service-photo visual-${service.number}`}
                   >
@@ -377,12 +377,16 @@ export default function Home() {
                       src={
                         service.number === "01"
                           ? "/images/nettoyage-interieur.jpg"
-                          : "/images/nettoyage-exterieur.jpg"
+                          : service.number === "02"
+                            ? "/images/nettoyage-exterieur.jpg"
+                            : "/images/polissage.jpg"
                       }
                       alt={
                         service.number === "01"
                           ? "Habitacle d'un véhicule pris en charge par Master Detailing"
-                          : "Carrosserie d'un véhicule après nettoyage extérieur"
+                          : service.number === "02"
+                            ? "Carrosserie d'un véhicule après nettoyage extérieur"
+                            : "Polissage de carrosserie réalisé par Master Detailing"
                       }
                       fill
                       sizes="(max-width: 700px) 90vw, 600px"
