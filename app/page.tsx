@@ -286,12 +286,12 @@ export default function Home() {
           <h2>Pour un véhicule comme neuf.</h2>
 
           <p className="hero-description">
-            Master Detailing, spécialiste de la préparation esthétique
-            automobile à Montélimar, vous propose le nettoyage intérieur
-            et extérieur, le polissage de carrosserie, la protection
-            céramique, la rénovation des optiques et la recharge
-            de climatisation. Des prestations réalisées avec soin
-            pour sublimer et préserver votre véhicule.
+            Spécialiste de la préparation esthétique automobile à Montélimar,
+            Master Detailing prend soin de votre véhicule : nettoyage
+            intérieur et extérieur, polissage, protection céramique,
+            rénovation des optiques et recharge de climatisation.
+            Notre objectif : vous offrir un résultat soigné, adapté
+            à votre véhicule et à vos attentes.
           </p>
 
           <div className="hero-buttons">
@@ -320,26 +320,28 @@ export default function Home() {
           <p className="eyebrow">LE SOIN DU DÉTAIL</p>
 
           <h2 id="intro-title">
-            Bien plus qu'un nettoyage.
+            Chaque détail
             <br />
-            <span>Une véritable exigence.</span>
+            <span>fait la différence.</span>
           </h2>
 
           <p className="intro-description">
-            Chaque véhicule mérite une attention particulière.
-            Chez Master Detailing, nous mettons notre savoir-faire
-            au service de la préparation esthétique automobile
-            pour révéler et préserver son apparence.
+            Un véhicule bien entretenu mérite bien plus qu'un simple
+            nettoyage. Nous accordons une attention particulière
+            aux surfaces, aux finitions et aux zones souvent oubliées
+            pour retrouver un aspect propre et harmonieux.
           </p>
 
           <p className="intro-description">
-            Nettoyage intérieur et extérieur, polissage de carrosserie
-            et protection : chaque prestation est réalisée avec
-            précision, méthode et exigence, jusque dans les moindres détails.
+            Chaque intervention commence par l'évaluation de votre véhicule
+            afin de vous orienter vers la solution la plus adaptée,
+            avec une méthode de travail rigoureuse et des produits
+            sélectionnés pour leur efficacité.
           </p>
 
           <a href="/prestations" className="intro-link">
-            Découvrir notre savoir-faire <span aria-hidden="true">↗</span>
+            Découvrir notre savoir-faire
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -347,10 +349,10 @@ export default function Home() {
           <div className="intro-value">
             <span className="intro-value-number">01</span>
             <div>
-              <h3>Une approche personnalisée</h3>
+              <h3>Un diagnostic adapté</h3>
               <p>
-                Des prestations adaptées au véhicule, à son état
-                et au résultat recherché.
+                Nous tenons compte de l'état de votre véhicule
+                et de vos attentes avant chaque intervention.
               </p>
             </div>
           </div>
@@ -358,10 +360,10 @@ export default function Home() {
           <div className="intro-value">
             <span className="intro-value-number">02</span>
             <div>
-              <h3>Le souci des finitions</h3>
+              <h3>Des gestes maîtrisés</h3>
               <p>
-                Une attention portée aux détails pour un rendu
-                propre, harmonieux et soigné.
+                Des méthodes et des produits choisis selon
+                les surfaces et les besoins de votre véhicule.
               </p>
             </div>
           </div>
@@ -369,10 +371,10 @@ export default function Home() {
           <div className="intro-value">
             <span className="intro-value-number">03</span>
             <div>
-              <h3>Le soin de votre véhicule</h3>
+              <h3>Des finitions soignées</h3>
               <p>
-                Des solutions de nettoyage et de protection
-                pensées pour préserver son apparence.
+                Le souci du détail jusque dans les zones
+                les moins visibles pour un résultat harmonieux.
               </p>
             </div>
           </div>
@@ -392,60 +394,49 @@ export default function Home() {
             </div>
 
             <p>
-              Découvrez nos solutions de préparation esthétique automobile.
+              Des solutions pour entretenir, rénover et protéger votre véhicule.
             </p>
           </div>
 
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                {["01", "02", "03", "04", "05", "06"].includes(
-                  service.number
-                ) ? (
-                  <div
-                    className={`service-visual service-photo visual-${service.number}`}
-                  >
-                    <Image
-                      src={
-                        service.number === "01"
-                          ? "/images/nettoyage-interieur.jpg"
-                          : service.number === "02"
-                            ? "/images/nettoyage-exterieur.jpg"
-                            : service.number === "03"
-                              ? "/images/polissage.jpg"
-                              : service.number === "04"
-                                ? "/images/traitement-ceramique.jpg"
-                                : service.number === "05"
-                                  ? "/images/renovation-optiques.jpg"
-                                  : "/images/recharge-climatisation.png"
-                      }
-                      alt={
-                        service.number === "01"
-                          ? "Nettoyage intérieur automobile"
-                          : service.number === "02"
-                            ? "Nettoyage extérieur automobile"
-                            : service.number === "03"
-                              ? "Polissage de carrosserie"
-                              : service.number === "04"
-                                ? "Traitement céramique de carrosserie"
-                                : service.number === "05"
-                                  ? "Rénovation d'un optique automobile"
-                                  : "Recharge de climatisation automobile"
-                      }
-                      fill
-                      sizes="(max-width: 700px) 90vw, 600px"
-                      className="service-photo-image"
-                    />
-                    <span className="service-number">{service.number}</span>
-                  </div>
-                ) : (
-                  <div className={`service-visual visual-${service.number}`}>
-                    <span className="service-number">{service.number}</span>
-                    <span className="service-icon" aria-hidden="true">
-                      {service.icon}
-                    </span>
-                  </div>
-                )}
+                <div
+                  className={`service-visual service-photo visual-${service.number}`}
+                >
+                  <Image
+                    src={
+                      service.number === "01"
+                        ? "/images/nettoyage-interieur.jpg"
+                        : service.number === "02"
+                          ? "/images/nettoyage-exterieur.jpg"
+                          : service.number === "03"
+                            ? "/images/polissage.jpg"
+                            : service.number === "04"
+                              ? "/images/traitement-ceramique.jpg"
+                              : service.number === "05"
+                                ? "/images/renovation-optiques.jpg"
+                                : "/images/recharge-climatisation.png"
+                    }
+                    alt={
+                      service.number === "01"
+                        ? "Nettoyage intérieur automobile"
+                        : service.number === "02"
+                          ? "Nettoyage extérieur automobile"
+                          : service.number === "03"
+                            ? "Polissage de carrosserie"
+                            : service.number === "04"
+                              ? "Traitement céramique de carrosserie"
+                              : service.number === "05"
+                                ? "Rénovation d'un optique automobile"
+                                : "Recharge de climatisation automobile"
+                    }
+                    fill
+                    sizes="(max-width: 700px) 90vw, 600px"
+                    className="service-photo-image"
+                  />
+                  <span className="service-number">{service.number}</span>
+                </div>
 
                 <div className="service-content">
                   <h3>{service.title}</h3>
