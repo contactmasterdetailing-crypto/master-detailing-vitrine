@@ -341,6 +341,7 @@ export default function Home() {
 
           <a href="/prestations" className="intro-link">
             Découvrir notre savoir-faire
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -446,7 +447,7 @@ export default function Home() {
                     className="service-more-button"
                     aria-label={`En savoir plus sur ${service.title}`}
                   >
-                    En savoir plus
+                    En savoir plus <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -455,10 +456,10 @@ export default function Home() {
 
           <div className="home-navigation-buttons">
             <a href="/prestations" className="secondary-button">
-              Toutes nos prestations
+              Toutes nos prestations ↗
             </a>
             <a href="/tarifs" className="secondary-button">
-              Consulter nos tarifs
+              Consulter nos tarifs ↗
             </a>
           </div>
         </div>
@@ -481,8 +482,10 @@ export default function Home() {
           </h2>
 
           <p>
-            Retrouvez Master Detailing au 9 avenue de la Feuillade,
-            dans les locaux de Universal Pare-Brise.
+            Retrouvez Master Detailing au sein des locaux d'Universal
+            Pare-Brise à Montélimar. Nous vous accueillons sur rendez-vous
+            pour prendre soin de votre véhicule et réaliser vos prestations
+            de préparation esthétique automobile.
           </p>
 
           <p className="atelier-address">
@@ -498,6 +501,11 @@ export default function Home() {
             className="secondary-button"
           >
             Nous trouver
+          </a>
+
+          <a href="/reservation" className="primary-button">
+            <CalendarIcon />
+            Prendre rendez-vous
           </a>
         </div>
       </section>
