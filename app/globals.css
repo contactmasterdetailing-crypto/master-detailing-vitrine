@@ -4239,3 +4239,74 @@ body {
   outline: 2px solid var(--blue-light);
   outline-offset: 4px;
 }
+
+/* MASTER DETAILING — BOUTONS ATELIER */
+
+.atelier-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.atelier-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  min-height: 58px;
+  padding: 0 18px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.atelier-actions .secondary-button {
+  color: var(--blue-light);
+  background: rgba(22, 136, 255, 0.06);
+  border: 1px solid rgba(85, 173, 255, 0.45);
+}
+
+.atelier-actions .secondary-button:hover {
+  background: rgba(22, 136, 255, 0.13);
+  border-color: var(--blue-light);
+  transform: translateY(-2px);
+}
+
+.atelier-actions .primary-button {
+  color: #fff;
+  background: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.atelier-actions .primary-button:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.atelier-actions svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .atelier-actions {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .atelier-actions a {
+    width: 100%;
+    min-height: 58px;
+    justify-content: center;
+    font-size: 15px;
+  }
+}
