@@ -369,7 +369,9 @@ export default function Home() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                {["01", "02", "03", "04", "05"].includes(service.number) ? (
+                {["01", "02", "03", "04", "05", "06"].includes(
+                  service.number
+                ) ? (
                   <div
                     className={`service-visual service-photo visual-${service.number}`}
                   >
@@ -383,18 +385,22 @@ export default function Home() {
                               ? "/images/polissage.jpg"
                               : service.number === "04"
                                 ? "/images/traitement-ceramique.jpg"
-                                : "/images/renovation-optiques.jpg"
+                                : service.number === "05"
+                                  ? "/images/renovation-optiques.jpg"
+                                  : "/images/recharge-climatisation.png"
                       }
                       alt={
                         service.number === "01"
-                          ? "Nettoyage intérieur automobile par Master Detailing"
+                          ? "Nettoyage intérieur automobile"
                           : service.number === "02"
-                            ? "Nettoyage extérieur automobile par Master Detailing"
+                            ? "Nettoyage extérieur automobile"
                             : service.number === "03"
-                              ? "Polissage de carrosserie par Master Detailing"
+                              ? "Polissage de carrosserie"
                               : service.number === "04"
                                 ? "Traitement céramique de carrosserie"
-                                : "Rénovation d'un optique automobile"
+                                : service.number === "05"
+                                  ? "Rénovation d'un optique automobile"
+                                  : "Recharge de climatisation automobile"
                       }
                       fill
                       sizes="(max-width: 700px) 90vw, 600px"
