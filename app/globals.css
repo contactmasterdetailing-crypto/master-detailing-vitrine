@@ -3894,3 +3894,80 @@ body {
   width: 100%;
   height: 100%;
 }
+/* =========================================
+   CARTES PRESTATIONS — TARIFS ET BOUTONS
+========================================= */
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-price {
+  margin-top: 15px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  color: var(--blue-light);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.service-more-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.service-more-button:hover {
+  background: #0874df;
+  border-color: #0874df;
+  transform: translateY(-2px);
+}
+
+.service-more-button:focus-visible {
+  outline: 2px solid var(--blue-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .service-content {
+    padding: 13px 12px 14px;
+  }
+
+  .service-content p:not(.service-price) {
+    font-size: 10px;
+  }
+
+  .service-price {
+    font-size: 10px;
+    min-height: 38px;
+    margin-top: 12px;
+  }
+
+  .service-more-button {
+    min-height: 40px;
+    padding: 10px;
+    font-size: 10px;
+  }
+}
