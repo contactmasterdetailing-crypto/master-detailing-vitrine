@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,7 +11,6 @@ const services = [
     description:
       "Redonnez fraîcheur et propreté à votre habitacle. Nous prenons soin des sièges, moquettes, tapis et plastiques pour un intérieur propre et soigné.",
     icon: "✦",
-    price: "Formules à partir de 99 €",
   },
   {
     number: "02",
@@ -18,7 +18,6 @@ const services = [
     description:
       "Retrouvez une carrosserie propre et éclatante. Notre lavage extérieur minutieux élimine les salissures et soigne chaque finition.",
     icon: "◈",
-    price: "Découvrir nos formules",
   },
   {
     number: "03",
@@ -26,7 +25,6 @@ const services = [
     description:
       "Ravivez la brillance de votre carrosserie. Le polissage permet d'atténuer les micro-rayures et les défauts visuels.",
     icon: "✧",
-    price: "À partir de 190 €",
   },
   {
     number: "04",
@@ -34,7 +32,6 @@ const services = [
     description:
       "Préservez l'éclat de votre carrosserie grâce à un traitement céramique qui facilite l'entretien et sublime la finition.",
     icon: "⬡",
-    price: "À partir de 290 €",
   },
   {
     number: "05",
@@ -42,7 +39,6 @@ const services = [
     description:
       "Redonnez transparence et clarté à vos phares ternis ou jaunis grâce à une rénovation soignée.",
     icon: "◎",
-    price: "À partir de 50 € la paire",
   },
   {
     number: "06",
@@ -50,7 +46,6 @@ const services = [
     description:
       "Retrouvez le confort thermique de votre véhicule grâce à une recharge de climatisation adaptée à son gaz.",
     icon: "❄",
-    price: "R134a : 70 € · R1234yf : 100 €",
   },
 ];
 
@@ -396,8 +391,6 @@ export default function Home() {
                 <div className="service-content">
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-
-                  <p className="service-price">{service.price}</p>
 
                   <a
                     href="/prestations"
