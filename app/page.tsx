@@ -300,7 +300,7 @@ export default function Home() {
               Prendre rendez-vous
             </a>
             <a href="#prestations" className="secondary-button">
-              Découvrir nos prestations ↓
+              Découvrir nos prestations
             </a>
           </div>
         </div>
@@ -341,7 +341,6 @@ export default function Home() {
 
           <a href="/prestations" className="intro-link">
             Découvrir notre savoir-faire
-            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -447,7 +446,7 @@ export default function Home() {
                     className="service-more-button"
                     aria-label={`En savoir plus sur ${service.title}`}
                   >
-                    En savoir plus <span aria-hidden="true">↗</span>
+                    En savoir plus
                   </a>
                 </div>
               </article>
@@ -456,10 +455,10 @@ export default function Home() {
 
           <div className="home-navigation-buttons">
             <a href="/prestations" className="secondary-button">
-              Toutes nos prestations ↗
+              Toutes nos prestations
             </a>
             <a href="/tarifs" className="secondary-button">
-              Consulter nos tarifs ↗
+              Consulter nos tarifs
             </a>
           </div>
         </div>
@@ -501,11 +500,6 @@ export default function Home() {
             className="secondary-button"
           >
             Nous trouver
-          </a>
-
-          <a href="/reservation" className="primary-button">
-            <CalendarIcon />
-            Prendre rendez-vous
           </a>
         </div>
       </section>
