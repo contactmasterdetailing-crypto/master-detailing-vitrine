@@ -9,35 +9,35 @@ const services = [
     number: "01",
     title: "Nettoyage intérieur",
     description:
-      "Nettoyage intérieur automobile : aspiration approfondie, entretien des plastiques, sièges, moquettes et tapis pour retrouver un habitacle propre et soigné.",
+      "Redonnez fraîcheur et propreté à votre habitacle. Nous prenons soin des sièges, moquettes, tapis et plastiques pour un intérieur propre et soigné jusque dans les moindres détails.",
     icon: "✦",
   },
   {
     number: "02",
     title: "Nettoyage extérieur",
     description:
-      "Lavage extérieur minutieux de votre véhicule pour éliminer les salissures et révéler l'éclat de la carrosserie.",
+      "Retrouvez une carrosserie propre et éclatante. Notre lavage extérieur minutieux élimine les salissures et soigne chaque finition de votre véhicule.",
     icon: "◈",
   },
   {
     number: "03",
     title: "Polissage",
     description:
-      "Polissage automobile et correction des défauts visuels pour raviver la brillance de votre carrosserie.",
+      "Ravivez la brillance de votre carrosserie. Le polissage automobile permet d'atténuer les micro-rayures et les défauts visuels pour une finition plus soignée.",
     icon: "✧",
   },
   {
     number: "04",
     title: "Protection céramique",
     description:
-      "Traitement céramique automobile pour protéger la carrosserie et préserver durablement son aspect.",
+      "Préservez l'éclat de votre carrosserie grâce à un traitement céramique. Une protection durable qui facilite l'entretien et sublime la finition de votre véhicule.",
     icon: "⬡",
   },
   {
     number: "05",
     title: "Rénovation optiques",
     description:
-      "Rénovation des phares ternis et jaunis pour retrouver transparence et esthétique.",
+      "Redonnez transparence et clarté à vos phares ternis ou jaunis. Une rénovation esthétique pour retrouver des optiques plus nets et soignés.",
     icon: "◎",
   },
 ];
@@ -539,4 +539,5 @@ export default function Home() {
     </main>
   );
 }
+
 
