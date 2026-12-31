@@ -51,59 +51,6 @@ const menuLinks = [
   { label: "Nos conseils", href: "/conseils" },
 ];
 
-function InteriorComparison() {
-  const [position, setPosition] = useState(50);
-
-  return (
-    <div
-      className="interior-comparison"
-      style={
-        { "--comparison-position": `${position}%` } as React.CSSProperties
-      }
-    >
-      <Image
-        src="/images/interieur-apres.jpg"
-        alt="Résultat après nettoyage intérieur automobile par Master Detailing"
-        fill
-        sizes="(max-width: 700px) 90vw, 600px"
-        className="comparison-image"
-      />
-
-      <div className="comparison-before">
-        <Image
-          src="/images/interieur-avant.jpg"
-          alt="Habitacle automobile avant nettoyage intérieur"
-          fill
-          sizes="(max-width: 700px) 90vw, 600px"
-          className="comparison-image"
-        />
-      </div>
-
-      <span className="comparison-label comparison-label-before">
-        AVANT
-      </span>
-
-      <span className="comparison-label comparison-label-after">
-        APRÈS
-      </span>
-
-      <div className="comparison-handle" aria-hidden="true">
-        <span>↔</span>
-      </div>
-
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value={position}
-        onChange={(event) => setPosition(Number(event.target.value))}
-        className="comparison-range"
-        aria-label="Faire glisser pour comparer l'intérieur avant et après nettoyage"
-      />
-    </div>
-  );
-}
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bannerExpanded, setBannerExpanded] = useState(false);
@@ -423,7 +370,15 @@ export default function Home() {
             {services.map((service) => (
               <article className="service-card" key={service.number}>
                 {service.number === "01" ? (
-                  <InteriorComparison />
+                  <div className="service-visual service-photo visual-01">
+                    <Image
+                      src="/images/nettoyage-interieur.jpg"
+                      alt="Habitacle en cuir d'un véhicule pris en charge par Master Detailing"
+                      fill
+                      sizes="(max-width: 700px) 90vw, 600px"
+                      className="service-photo-image"
+                    />
+                  </div>
                 ) : (
                   <div className={`service-visual visual-${service.number}`}>
                     <span className="service-number">{service.number}</span>
@@ -452,49 +407,6 @@ export default function Home() {
             <a href="/tarifs" className="secondary-button">
               Consulter nos tarifs ↗
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* DÉTAILY */}
-
-      <section className="detaily-section" aria-labelledby="detaily-title">
-        <div className="container detaily-layout">
-          <div className="detaily-content">
-            <p className="eyebrow">UN PETIT CONSEIL DE DÉTAILY</p>
-
-            <h2 id="detaily-title">
-              Le bon geste.
-              <br />
-              <span>Au bon moment.</span>
-            </h2>
-
-            <p>
-              Prendre soin de son véhicule, c'est aussi adopter
-              les bons réflexes. Détaily vous accompagne avec
-              ses conseils et astuces d'entretien automobile.
-            </p>
-
-            <a href="/conseils" className="secondary-button">
-              Découvrir nos conseils <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div className="detaily-character">
-            <div className="detaily-glow" aria-hidden="true" />
-
-            <Image
-              src="/images/detaily.png"
-              alt="Détaily, la mascotte officielle de Master Detailing"
-              width={600}
-              height={600}
-              className="detaily-image"
-              sizes="(max-width: 700px) 285px, (max-width: 950px) 350px, 390px"
-            />
-
-            <span className="detaily-signature">
-              DÉTAILY · MASTER DETAILING
-            </span>
           </div>
         </div>
       </section>
@@ -627,3 +539,4 @@ export default function Home() {
     </main>
   );
 }
+
