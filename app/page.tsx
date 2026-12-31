@@ -369,11 +369,21 @@ export default function Home() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number}>
-                {service.number === "01" ? (
-                  <div className="service-visual service-photo visual-01">
+                {service.number === "01" || service.number === "02" ? (
+                  <div
+                    className={`service-visual service-photo visual-${service.number}`}
+                  >
                     <Image
-                      src="/images/nettoyage-interieur.jpg"
-                      alt="Habitacle en cuir d'un véhicule pris en charge par Master Detailing"
+                      src={
+                        service.number === "01"
+                          ? "/images/nettoyage-interieur.jpg"
+                          : "/images/nettoyage-exterieur.jpg"
+                      }
+                      alt={
+                        service.number === "01"
+                          ? "Habitacle d'un véhicule pris en charge par Master Detailing"
+                          : "Carrosserie d'un véhicule après nettoyage extérieur"
+                      }
                       fill
                       sizes="(max-width: 700px) 90vw, 600px"
                       className="service-photo-image"
@@ -542,5 +552,3 @@ export default function Home() {
     </main>
   );
 }
-
-
