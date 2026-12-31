@@ -78,6 +78,25 @@ function CalendarIcon() {
   );
 }
 
+function LocationIcon() {
+  return (
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bannerExpanded, setBannerExpanded] = useState(false);
@@ -493,14 +512,22 @@ export default function Home() {
             26200 Montélimar
           </p>
 
-          <a
-            href="https://maps.google.com/?q=9+avenue+de+la+Feuillade+26200+Montelimar"
-            target="_blank"
-            rel="noreferrer"
-            className="secondary-button"
-          >
-            Nous trouver
-          </a>
+          <div className="atelier-actions">
+            <a
+              href="https://waze.com/ul?q=9%20avenue%20de%20la%20Feuillade%2C%2026200%20Mont%C3%A9limar&navigate=yes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-button"
+            >
+              <LocationIcon />
+              Venir à l'atelier
+            </a>
+
+            <a href="/reservation" className="primary-button">
+              <CalendarIcon />
+              Réserver
+            </a>
+          </div>
         </div>
       </section>
 
